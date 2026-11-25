@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+
+# Database credentials
+src/main/resources/db.properties
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
