@@ -5,7 +5,10 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
+import com.mycompany.verify.magang.view.admin.LogbookPanel;
 import com.mycompany.verify.magang.view.admin.MhsPanel;
+import com.mycompany.verify.magang.view.admin.PenilaianPanel;
+//import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import java.awt.Color;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
@@ -437,10 +440,14 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void btnLogbookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogbookActionPerformed
         // TODO add your handling code here:
+        aturTombolAktif(btnLogbook);
+        tampilkanHalaman(new LogbookPanel());
     }//GEN-LAST:event_btnLogbookActionPerformed
 
     private void btnPenilaianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenilaianActionPerformed
         // TODO add your handling code here:
+        aturTombolAktif(btnPenilaian);
+        tampilkanHalaman(new PenilaianPanel());
     }//GEN-LAST:event_btnPenilaianActionPerformed
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed

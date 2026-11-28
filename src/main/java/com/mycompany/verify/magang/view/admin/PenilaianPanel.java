@@ -1,22 +1,136 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.verify.magang.view.admin;
+
+import com.mycompany.verify.magang.model.PenilaianMagang;
+import com.mycompany.verify.magang.service.PenilaianService;
+
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
  * @author User
  */
-public class PenilaianPanel extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PenilaianPanel.class.getName());
+public class PenilaianPanel extends javax.swing.JPanel {
+
+    private final PenilaianService penilaianService = new PenilaianService();
+
+    private DefaultTableModel tableModel;
+    private TableRowSorter<DefaultTableModel> sorter;
 
     /**
-     * Creates new form PenilaianPanel
+     * Creates new form MhsPanel
      */
     public PenilaianPanel() {
         initComponents();
+        inisialisasiTabel();
+        muatDataPenilaian();
+        inisialisasiPencarian();
+    }
+
+    private void inisialisasiTabel() {
+        tableModel = new DefaultTableModel(
+                new Object[]{
+                    "Tanggal",
+                    "Mahasiswa",
+                    "Dosen",
+                    "Nilai Mitra",
+                    "Nilai Dosen",
+                    "Nilai Akhir",
+                    "Catatan",
+                    "ID"
+                }, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblPenilaian.setModel(tableModel);
+
+        sorter = new TableRowSorter<>(tableModel);
+        tblPenilaian.setRowSorter(sorter);
+
+        // Sembunyikan kolom ID
+        tblPenilaian.removeColumn(
+                tblPenilaian.getColumnModel().getColumn(7)
+        );
+    }
+
+    private void muatDataPenilaian() {
+        try {
+            tableModel.setRowCount(0);
+
+            List<PenilaianMagang> daftar = penilaianService.daftarSemua();
+
+            for (PenilaianMagang p : daftar) {
+                tableModel.addRow(new Object[]{
+                    p.getTanggalPenilaian(),
+                    p.getNamaMahasiswa(),
+                    p.getNamaDosen(),
+                    p.getNilaiMitra(),
+                    p.getNilaiDosen(),
+                    p.getNilaiAkhir(),
+                    p.getCatatan(),
+                    p.getId()
+                });
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal memuat data penilaian: " + e.getMessage(),
+                    "Kesalahan Database",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private void inisialisasiPencarian() {
+        txtCari.setText("");
+        txtCari.setToolTipText("Cari mahasiswa, dosen, atau nilai...");
+
+        txtCari.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                filterData();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                filterData();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                filterData();
+            }
+        });
+    }
+
+    private void filterData() {
+        String keyword = txtCari.getText().trim();
+
+        if (keyword.isEmpty()) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(
+                    RowFilter.regexFilter(
+                            "(?i)" + java.util.regex.Pattern.quote(keyword),
+                            0, 1, 2, 3, 4, 5, 6
+                    )
+            );
+        }
     }
 
     /**
@@ -28,47 +142,220 @@ public class PenilaianPanel extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        txtCari = new javax.swing.JTextField();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblPenilaian = new javax.swing.JTable();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        setBackground(new java.awt.Color(245, 247, 250));
+        setPreferredSize(new java.awt.Dimension(696, 231));
+
+        jLabel1.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(15, 30, 61));
+        jLabel1.setText("Penilaian Magang");
+
+        jLabel2.setForeground(new java.awt.Color(99, 115, 158));
+        jLabel2.setText("Kelola nilai mitra, dosen dan nilai akhir mahasiswa");
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
+        txtCari.setText("Cari data.....");
+        txtCari.addActionListener(this::txtCariActionPerformed);
+
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(this::btnTambahActionPerformed);
+
+        btnUbah.setText("Ubah");
+        btnUbah.addActionListener(this::btnUbahActionPerformed);
+
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(this::btnHapusActionPerformed);
+
+        tblPenilaian.setBackground(new java.awt.Color(255, 255, 255));
+        tblPenilaian.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Tanggal", "Mahasiswa", "Jam", "Kegiatan", "Kendala", "Status"
+            }
+        ));
+        jScrollPane1.setViewportView(tblPenilaian);
+        if (tblPenilaian.getColumnModel().getColumnCount() > 0) {
+            tblPenilaian.getColumnModel().getColumn(0).setResizable(false);
+            tblPenilaian.getColumnModel().getColumn(1).setResizable(false);
+            tblPenilaian.getColumnModel().getColumn(2).setResizable(false);
+            tblPenilaian.getColumnModel().getColumn(3).setResizable(false);
+            tblPenilaian.getColumnModel().getColumn(4).setResizable(false);
+            tblPenilaian.getColumnModel().getColumn(5).setResizable(false);
+        }
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(txtCari)
+                        .addGap(432, 432, 432)
+                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 875, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(19, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtCari)
+                    .addComponent(btnUbah, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                    .addComponent(btnTambah, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnHapus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 537, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(25, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(11, 11, 11)
+                .addComponent(jLabel1)
+                .addGap(4, 4, 4)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCariActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PenilaianPanel().setVisible(true));
-    }
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+        // TODO add your handling code here:
+        FormPenilaian form = new FormPenilaian(this::muatDataPenilaian);
+        form.setLocationRelativeTo(this);
+        form.setVisible(true);
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = tblPenilaian.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih data penilaian yang ingin diubah.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int modelRow = tblPenilaian.convertRowIndexToModel(selectedRow);
+
+        int id = Integer.parseInt(
+                tableModel.getValueAt(modelRow, 7).toString()
+        );
+
+        FormPenilaian form = new FormPenilaian(id, this::muatDataPenilaian);
+        form.setLocationRelativeTo(this);
+        form.setVisible(true);
+    }//GEN-LAST:event_btnUbahActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = tblPenilaian.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih data penilaian yang ingin dihapus.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int modelRow = tblPenilaian.convertRowIndexToModel(selectedRow);
+
+        // ID penilaian berada pada kolom terakhir (index 7)
+        int id = Integer.parseInt(
+                tblPenilaian.getModel().getValueAt(modelRow, 7).toString()
+        );
+
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah Anda yakin ingin menghapus penilaian ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            try {
+                if (penilaianService.hapusPenilaian(id)) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Penilaian berhasil dihapus."
+                    );
+
+                    muatDataPenilaian();
+                } else {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Data penilaian gagal dihapus."
+                    );
+                }
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Terjadi kesalahan: " + e.getMessage(),
+                        "Kesalahan",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        }
+    }//GEN-LAST:event_btnHapusActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tblPenilaian;
+    private javax.swing.JTextField txtCari;
     // End of variables declaration//GEN-END:variables
 }

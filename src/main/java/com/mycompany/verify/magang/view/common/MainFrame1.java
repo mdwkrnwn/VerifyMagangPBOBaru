@@ -6,6 +6,10 @@ package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
 import com.mycompany.verify.magang.view.admin.MhsPanel;
+import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
+import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
+//import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
+//import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
 import java.awt.Color;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
@@ -14,14 +18,14 @@ import org.kordamp.ikonli.swing.FontIcon;
  *
  * @author User
  */
-public class MainFrameMahasiswa extends javax.swing.JFrame {
+public class MainFrame1 extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrameMahasiswa.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame1.class.getName());
 
     /**
      * Creates new form NewJFrame
      */
-    public MainFrameMahasiswa() {
+    public MainFrame1() {
         initComponents();
         aturIkonTombol();
         aturTombolAktif(btnDashboard);
@@ -305,6 +309,8 @@ public class MainFrameMahasiswa extends javax.swing.JFrame {
 
     private void btnLogbookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogbookActionPerformed
         // TODO add your handling code here:
+        aturTombolAktif(btnLogbook);
+        tampilkanHalaman(new LogbookPanel());
     }//GEN-LAST:event_btnLogbookActionPerformed
 
     private void btnLowongnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLowongnActionPerformed
@@ -321,6 +327,8 @@ public class MainFrameMahasiswa extends javax.swing.JFrame {
 
     private void btnNilaiSayaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNilaiSayaActionPerformed
         // TODO add your handling code here:
+        aturTombolAktif(btnNilaiSaya);
+        tampilkanHalaman(new PenilaianPanel());
     }//GEN-LAST:event_btnNilaiSayaActionPerformed
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
@@ -356,7 +364,7 @@ public class MainFrameMahasiswa extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainFrameMahasiswa().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new MainFrame1().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

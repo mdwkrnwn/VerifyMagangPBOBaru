@@ -1,0 +1,435 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package com.mycompany.verify.magang.view.mahasiswa;
+
+import com.mycompany.verify.magang.model.LogbookHarian;
+import com.mycompany.verify.magang.service.LogbookService;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import java.awt.Color;
+import java.util.Optional;
+
+/**
+ *
+ * @author User
+ */
+  
+
+    public class FormLogbook extends javax.swing.JFrame {
+
+        private final LogbookService logbookService = new LogbookService();
+
+        private final int mahasiswaId;
+        private final int penempatanId;
+        private final Runnable onSuccess;
+        private int logbookId = 0;
+        private boolean modeEdit = false;
+
+        private static final java.util.logging.Logger logger
+                = java.util.logging.Logger.getLogger(FormLogbook.class.getName());
+
+        public FormLogbook() {
+            this(1, 1, null);
+        }
+
+        public FormLogbook(int mahasiswaId, int penempatanId, Runnable onSuccess) {
+            initComponents();
+
+            this.mahasiswaId = mahasiswaId;
+            this.penempatanId = penempatanId;
+            this.onSuccess = onSuccess;
+
+            setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            setLocationRelativeTo(null);
+            setResizable(false);
+
+            pasangPlaceholder(txtTanggal, "yyyy-MM-dd");
+            pasangPlaceholder(txtJamMulai, "HH:mm");
+            pasangPlaceholder(txtJamSelesai, "HH:mm");
+        }
+
+        public FormLogbook(
+                int mahasiswaId,
+                int penempatanId,
+                int logbookId,
+                Runnable onSuccess
+        ) {
+            this(mahasiswaId, penempatanId, onSuccess);
+
+            this.logbookId = logbookId;
+            this.modeEdit = true;
+
+            muatDataLogbook();
+        }
+
+        private void muatDataLogbook() {
+            try {
+                Optional<LogbookHarian> data = logbookService.cariById(logbookId);
+
+                if (data.isEmpty()) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Data logbook tidak ditemukan."
+                    );
+                    dispose();
+                    return;
+                }
+
+                LogbookHarian logbook = data.get();
+
+                txtTanggal.setText(logbook.getTanggal().toString());
+                txtTanggal.setForeground(Color.BLACK);
+
+                txtJamMulai.setText(logbook.getJamMulai().toString());
+                txtJamMulai.setForeground(Color.BLACK);
+
+                txtJamSelesai.setText(logbook.getJamSelesai().toString());
+                txtJamSelesai.setForeground(Color.BLACK);
+
+                txtKegiatan.setText(logbook.getKegiatan());
+                txtKendala.setText(
+                        logbook.getKendala() == null ? "" : logbook.getKendala()
+                );
+
+                btnSimpan.setText("Simpan Perubahan");
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        e.getMessage(),
+                        "Gagal Memuat Data",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                dispose();
+            }
+        }
+
+        private void pasangPlaceholder(JTextField field, String placeholder) {
+            field.setText(placeholder);
+            field.setForeground(Color.GRAY);
+
+            field.addFocusListener(new java.awt.event.FocusAdapter() {
+                @Override
+                public void focusGained(java.awt.event.FocusEvent evt) {
+                    if (field.getText().equals(placeholder)) {
+                        field.setText("");
+                        field.setForeground(Color.BLACK);
+                    }
+                }
+
+                @Override
+                public void focusLost(java.awt.event.FocusEvent evt) {
+                    if (field.getText().trim().isEmpty()) {
+                        field.setText(placeholder);
+                        field.setForeground(Color.GRAY);
+                    }
+                }
+            });
+        }
+
+        private boolean isPlaceholder(JTextField field, String placeholder) {
+            return field.getText().trim().isEmpty()
+                    || field.getText().trim().equals(placeholder);
+        }
+
+        /**
+         * This method is called from within the constructor to initialize the
+         * form. WARNING: Do NOT modify this code. The content of this method is
+         * always regenerated by the Form Editor.
+         */
+        @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel5 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        txtTanggal = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtKegiatan = new javax.swing.JTextArea();
+        txtJamMulai = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtKendala = new javax.swing.JTextArea();
+        txtJamSelesai = new javax.swing.JTextField();
+        btnSimpan = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        btnBatal = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel5.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel5.setText("Tanggal Kegiatan");
+
+        jLabel10.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel10.setText("Kendala");
+
+        txtTanggal.setBackground(new java.awt.Color(255, 255, 255));
+        txtTanggal.addActionListener(this::txtTanggalActionPerformed);
+
+        jLabel6.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel6.setText("Waktu Kegiatan");
+
+        jLabel7.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel7.setText("Jam Mulai");
+
+        txtKegiatan.setBackground(new java.awt.Color(255, 255, 255));
+        txtKegiatan.setColumns(20);
+        txtKegiatan.setRows(5);
+        jScrollPane2.setViewportView(txtKegiatan);
+
+        txtJamMulai.setBackground(new java.awt.Color(255, 255, 255));
+        txtJamMulai.addActionListener(this::txtJamMulaiActionPerformed);
+
+        jLabel8.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel8.setText("Jam Selesai");
+
+        txtKendala.setBackground(new java.awt.Color(255, 255, 255));
+        txtKendala.setColumns(20);
+        txtKendala.setRows(5);
+        jScrollPane3.setViewportView(txtKendala);
+
+        txtJamSelesai.setBackground(new java.awt.Color(255, 255, 255));
+        txtJamSelesai.addActionListener(this::txtJamSelesaiActionPerformed);
+
+        btnSimpan.setBackground(new java.awt.Color(37, 99, 235));
+        btnSimpan.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        btnSimpan.setText("Simpan Logbook");
+        btnSimpan.addActionListener(this::btnSimpanActionPerformed);
+
+        jLabel3.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        jLabel3.setText("Form Logbook Harian");
+
+        btnBatal.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        btnBatal.setText("Batal");
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
+
+        jLabel4.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel4.setText("Catat aktivitas magang harian anda dengan lengkap");
+
+        jLabel9.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        jLabel9.setText("Uraikan Kegiatan");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSimpan))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2)
+                            .addComponent(txtTanggal)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtJamSelesai))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel10)
+                                    .addComponent(jLabel9)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel7)
+                                        .addGap(149, 149, 149)
+                                        .addComponent(jLabel8))
+                                    .addComponent(jLabel6)
+                                    .addComponent(jLabel5)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel3))
+                                .addGap(0, 59, Short.MAX_VALUE))
+                            .addComponent(jScrollPane3))))
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4)
+                .addGap(26, 26, 26)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel8))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(txtJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+        // TODO add your handling code here:
+        try {
+            if (isPlaceholder(txtTanggal, "yyyy-MM-dd")
+                    || isPlaceholder(txtJamMulai, "HH:mm")
+                    || isPlaceholder(txtJamSelesai, "HH:mm")
+                    || txtKegiatan.getText().trim().isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Tanggal, waktu, dan kegiatan wajib diisi.",
+                        "Validasi",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            LocalDate tanggal = LocalDate.parse(txtTanggal.getText().trim());
+            LocalTime jamMulai = LocalTime.parse(txtJamMulai.getText().trim());
+            LocalTime jamSelesai = LocalTime.parse(txtJamSelesai.getText().trim());
+
+            LogbookHarian logbook = new LogbookHarian();
+
+            logbook.setPenempatanId(penempatanId);
+            logbook.setTanggal(tanggal);
+            logbook.setJamMulai(jamMulai);
+            logbook.setJamSelesai(jamSelesai);
+            logbook.setKegiatan(txtKegiatan.getText().trim());
+
+            String kendala = txtKendala.getText().trim();
+            logbook.setKendala(kendala.isEmpty() ? null : kendala);
+
+            // Simpan atau ubah berdasarkan mode form
+            if (modeEdit) {
+                logbook.setId(logbookId);
+                logbookService.ubahLogbook(logbook);
+            } else {
+                logbookService.isiLogbook(logbook);
+            }
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    modeEdit
+                            ? "Logbook berhasil diperbarui!"
+                            : "Logbook berhasil disimpan!",
+                    "Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            if (onSuccess != null) {
+                onSuccess.run();
+            }
+
+            dispose();
+
+        } catch (DateTimeParseException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Format tanggal atau jam tidak valid.\n"
+                    + "Tanggal: yyyy-MM-dd\n"
+                    + "Jam: HH:mm",
+                    "Format Tidak Valid",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (SQLException | IllegalStateException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Gagal Menyimpan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void txtTanggalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTanggalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTanggalActionPerformed
+
+    private void txtJamMulaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtJamMulaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtJamMulaiActionPerformed
+
+    private void txtJamSelesaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtJamSelesaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtJamSelesaiActionPerformed
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new FormLogbook().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTextField txtJamMulai;
+    private javax.swing.JTextField txtJamSelesai;
+    private javax.swing.JTextArea txtKegiatan;
+    private javax.swing.JTextArea txtKendala;
+    private javax.swing.JTextField txtTanggal;
+    // End of variables declaration//GEN-END:variables
+}
