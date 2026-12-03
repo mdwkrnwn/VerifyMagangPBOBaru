@@ -18,8 +18,8 @@ import java.util.Optional;
  */
 public class PeriodeMagangDAO {
 
-    private static final String COLUMNS =
-            "id, nama, tahun_akademik, semester, tanggal_mulai, tanggal_selesai, aktif";
+    private static final String COLUMNS
+            = "id, nama, tahun_akademik, semester, tanggal_mulai, tanggal_selesai, aktif";
 
     /**
      * Menyimpan periode magang baru.
@@ -32,8 +32,7 @@ public class PeriodeMagangDAO {
         String sql = "INSERT INTO periode_magang (nama, tahun_akademik, semester, tanggal_mulai, "
                 + "tanggal_selesai, aktif) VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, periode.getNama());
             ps.setString(2, periode.getTahunAkademik());
@@ -65,8 +64,7 @@ public class PeriodeMagangDAO {
         String sql = "UPDATE periode_magang SET nama = ?, tahun_akademik = ?, semester = ?, "
                 + "tanggal_mulai = ?, tanggal_selesai = ?, aktif = ? WHERE id = ?";
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, periode.getNama());
             ps.setString(2, periode.getTahunAkademik());
@@ -89,8 +87,7 @@ public class PeriodeMagangDAO {
     public boolean delete(int id) throws SQLException {
         String sql = "DELETE FROM periode_magang WHERE id = ?";
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
@@ -107,8 +104,7 @@ public class PeriodeMagangDAO {
     public Optional<PeriodeMagang> findById(int id) throws SQLException {
         String sql = "SELECT " + COLUMNS + " FROM periode_magang WHERE id = ?";
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -127,9 +123,7 @@ public class PeriodeMagangDAO {
         String sql = "SELECT " + COLUMNS + " FROM periode_magang ORDER BY tanggal_mulai DESC";
         List<PeriodeMagang> result = new ArrayList<>();
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql);
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 result.add(mapRow(rs));
@@ -148,9 +142,7 @@ public class PeriodeMagangDAO {
         String sql = "SELECT " + COLUMNS + " FROM periode_magang WHERE aktif = TRUE "
                 + "ORDER BY tanggal_mulai DESC LIMIT 1";
 
-        try (Connection conn = DatabaseConfig.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql);
-                ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DatabaseConfig.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
         }
@@ -170,17 +162,40 @@ public class PeriodeMagangDAO {
         try (Connection conn = DatabaseConfig.getConnection()) {
             boolean previousAutoCommit = conn.getAutoCommit();
             conn.setAutoCommit(false);
-            try (PreparedStatement ps1 = conn.prepareStatement(nonaktif);
-                    PreparedStatement ps2 = conn.prepareStatement(aktif)) {
 
-                ps1.executeUpdate();
-                ps2.setInt(1, id);
-                boolean ok = ps2.executeUpdate() > 0;
+            try {
+                // Pastikan ID periode tersedia terlebih dahulu
+                try (PreparedStatement cek = conn.prepareStatement(
+                        "SELECT id FROM periode_magang WHERE id = ?")) {
+
+                    cek.setInt(1, id);
+
+                    try (ResultSet rs = cek.executeQuery()) {
+                        if (!rs.next()) {
+                            conn.rollback();
+                            return false;
+                        }
+                    }
+                }
+
+                // Nonaktifkan seluruh periode
+                try (PreparedStatement ps1 = conn.prepareStatement(nonaktif)) {
+                    ps1.executeUpdate();
+                }
+
+                // Aktifkan periode yang dipilih
+                try (PreparedStatement ps2 = conn.prepareStatement(aktif)) {
+                    ps2.setInt(1, id);
+                    ps2.executeUpdate();
+                }
+
                 conn.commit();
-                return ok;
+                return true;
+
             } catch (SQLException ex) {
                 conn.rollback();
                 throw ex;
+
             } finally {
                 conn.setAutoCommit(previousAutoCommit);
             }
