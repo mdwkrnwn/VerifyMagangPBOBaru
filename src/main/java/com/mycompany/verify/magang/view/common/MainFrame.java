@@ -5,8 +5,10 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
+import com.mycompany.verify.magang.view.admin.DosenPanel;
 import com.mycompany.verify.magang.view.admin.LogbookPanel;
 import com.mycompany.verify.magang.view.admin.MhsPanel;
+import com.mycompany.verify.magang.view.admin.MitraPanel;
 import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 //import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import java.awt.Color;
@@ -407,6 +409,8 @@ public class MainFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMitraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMitraActionPerformed
+        aturTombolAktif(btnMitra);
+        tampilkanHalaman(new MitraPanel());
         // TODO add your handling code here:
     }//GEN-LAST:event_btnMitraActionPerformed
 
@@ -419,7 +423,9 @@ public class MainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnMahasiswaActionPerformed
 
     private void btnDosenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDosenActionPerformed
-        // TODO add your handling code here:
+        aturTombolAktif(btnDosen);
+        tampilkanHalaman(new DosenPanel());
+// TODO add your handling code here:
     }//GEN-LAST:event_btnDosenActionPerformed
 
     private void btnPeriodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeriodeActionPerformed

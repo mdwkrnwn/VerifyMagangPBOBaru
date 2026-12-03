@@ -230,7 +230,6 @@ public class LogbookPanel extends javax.swing.JPanel {
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(this::btnHapusActionPerformed);
 
-        tblLogbook.setBackground(new java.awt.Color(255, 255, 255));
         tblLogbook.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},

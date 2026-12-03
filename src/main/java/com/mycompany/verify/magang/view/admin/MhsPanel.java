@@ -60,7 +60,6 @@ public class MhsPanel extends javax.swing.JPanel {
 
         jButton4.setText("Hapus");
 
-        jTable1.setBackground(new java.awt.Color(255, 255, 255));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -69,7 +68,7 @@ public class MhsPanel extends javax.swing.JPanel {
                 {null, null, null, null, null, null}
             },
             new String [] {
-                "NIM", "Nama", "Jurusan", "Angkatan", "No. HP", "Alamat"
+                "Nama Mitra", "Bidang Usaha", "Kota", "Kontak Person", "No. HP", "Status"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
