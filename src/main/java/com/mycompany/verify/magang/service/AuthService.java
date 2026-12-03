@@ -1,14 +1,99 @@
 package com.mycompany.verify.magang.service;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+import com.mycompany.verify.magang.dao.MahasiswaDAO;
+import com.mycompany.verify.magang.dao.UserDAO;
+import com.mycompany.verify.magang.model.Mahasiswa;
+import com.mycompany.verify.magang.model.User;
 
-/**
- *
- * @author User
- */
+import java.sql.SQLException;
+import java.util.Optional;
+
 public class AuthService {
-    
+
+    private final UserDAO userDAO;
+    private final MahasiswaDAO mahasiswaDAO;
+
+    public AuthService() {
+        this(new UserDAO(), new MahasiswaDAO());
+    }
+
+    public AuthService(UserDAO userDAO, MahasiswaDAO mahasiswaDAO) {
+        this.userDAO = userDAO;
+        this.mahasiswaDAO = mahasiswaDAO;
+    }
+
+    public LoginResult login(String username, String password) throws SQLException {
+        String nama = username == null ? "" : username.trim();
+
+        if (nama.isEmpty() || password == null || password.isEmpty()) {
+            return LoginResult.gagal("Username dan password wajib diisi.");
+        }
+
+        Optional<User> dicari = userDAO.findByUsername(nama);
+        if (dicari.isEmpty()) {
+            return LoginResult.gagal("Username atau password salah.");
+        }
+
+        User user = dicari.get();
+        if (!PasswordUtil.cocok(password, user.getPassword())) {
+            return LoginResult.gagal("Username atau password salah.");
+        }
+        if (!user.isAktif()) {
+            return LoginResult.gagal("Akun ini sudah dinonaktifkan. Hubungi admin.");
+        }
+
+        int mahasiswaId = 0;
+        if (!user.isAdmin()) {
+            Optional<Mahasiswa> mahasiswa = mahasiswaDAO.findByUserId(user.getId());
+            if (mahasiswa.isEmpty()) {
+                return LoginResult.gagal("Akun belum terhubung ke data mahasiswa. Hubungi admin.");
+            }
+            mahasiswaId = mahasiswa.get().getId();
+        }
+
+        return LoginResult.berhasil(user, mahasiswaId);
+    }
+
+    public static class LoginResult {
+
+        private final boolean berhasil;
+        private final String pesan;
+        private final User user;
+        private final int mahasiswaId;
+
+        private LoginResult(boolean berhasil, String pesan, User user, int mahasiswaId) {
+            this.berhasil = berhasil;
+            this.pesan = pesan;
+            this.user = user;
+            this.mahasiswaId = mahasiswaId;
+        }
+
+        static LoginResult berhasil(User user, int mahasiswaId) {
+            return new LoginResult(true, "Login berhasil.", user, mahasiswaId);
+        }
+
+        static LoginResult gagal(String pesan) {
+            return new LoginResult(false, pesan, null, 0);
+        }
+
+        public boolean isBerhasil() {
+            return berhasil;
+        }
+
+        public String getPesan() {
+            return pesan;
+        }
+
+        public User getUser() {
+            return user;
+        }
+
+        public int getMahasiswaId() {
+            return mahasiswaId;
+        }
+
+        public boolean isAdmin() {
+            return user != null && user.isAdmin();
+        }
+    }
 }
