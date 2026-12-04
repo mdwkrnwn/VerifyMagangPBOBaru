@@ -5,11 +5,9 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
-import com.mycompany.verify.magang.view.admin.MhsPanel;
-import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
-import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
-//import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
-//import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
+
+import com.mycompany.verify.magang.view.admin.PenilaianPanel;
+//import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import java.awt.Color;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
@@ -18,14 +16,14 @@ import org.kordamp.ikonli.swing.FontIcon;
  *
  * @author User
  */
-public class MainFrame1 extends javax.swing.JFrame {
+public class MainFrameMhs extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame1.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrameMhs.class.getName());
 
     /**
      * Creates new form NewJFrame
      */
-    public MainFrame1() {
+    public MainFrameMhs() {
         initComponents();
         aturIkonTombol();
         aturTombolAktif(btnDashboard);
@@ -51,10 +49,17 @@ public class MainFrame1 extends javax.swing.JFrame {
     private void aturIkonTombol() {
 
         aturIkon(btnDashboard, FontAwesomeSolid.HOME);
-        aturIkon(btnLowongn, FontAwesomeSolid.BRIEFCASE);
-        aturIkon(btnPendaftaran, FontAwesomeSolid.FILE_ALT);
+        aturIkon(btnDaftrLowongan, FontAwesomeSolid.USER_GRADUATE);
+        aturIkon(btnPendaftaran, FontAwesomeSolid.USER_TIE);
+        aturIkon(btnLogbook, FontAwesomeSolid.HANDSHAKE);
+
+        aturIkon(btnPenilaian, FontAwesomeSolid.CALENDAR_ALT);
+        aturIkon(btnProfil, FontAwesomeSolid.BRIEFCASE);
+
+        aturIkon(btnKeluar, FontAwesomeSolid.FILE_ALT);
         aturIkon(btnLogbook, FontAwesomeSolid.BOOK);
-        aturIkon(btnNilaiSaya, FontAwesomeSolid.STAR);
+        aturIkon(btnPenilaian, FontAwesomeSolid.STAR);
+
         aturIkon(btnKeluar, FontAwesomeSolid.SIGN_OUT_ALT);
     }
 
@@ -83,11 +88,16 @@ public class MainFrame1 extends javax.swing.JFrame {
 
         javax.swing.JButton[] semuaTombol = {
             btnDashboard,
-            btnLowongn,
+            btnDaftrLowongan,
             btnPendaftaran,
             btnLogbook,
-            btnNilaiSaya,
-            btnKeluar,};
+            btnPenilaian,
+            btnProfil,
+            btnKeluar,
+            btnLogbook,
+            btnPenilaian,
+            btnKeluar
+        };
 
         Color warnaSidebar = new Color(15, 30, 61);
         Color warnaAktif = new Color(37, 99, 235);
@@ -135,9 +145,10 @@ public class MainFrame1 extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         btnLogbook = new javax.swing.JButton();
         btnDashboard = new javax.swing.JButton();
-        btnLowongn = new javax.swing.JButton();
+        btnDaftrLowongan = new javax.swing.JButton();
         btnPendaftaran = new javax.swing.JButton();
-        btnNilaiSaya = new javax.swing.JButton();
+        btnPenilaian = new javax.swing.JButton();
+        btnProfil = new javax.swing.JButton();
         btnKeluar = new javax.swing.JButton();
         panelIsi = new javax.swing.JPanel();
 
@@ -157,7 +168,7 @@ public class MainFrame1 extends javax.swing.JFrame {
         btnLogbook.setBackground(new java.awt.Color(23, 43, 77));
         btnLogbook.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnLogbook.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogbook.setText("           Logbook");
+        btnLogbook.setText("           Logbook Saya");
         btnLogbook.setBorder(null);
         btnLogbook.setBorderPainted(false);
         btnLogbook.setContentAreaFilled(false);
@@ -180,18 +191,18 @@ public class MainFrame1 extends javax.swing.JFrame {
         btnDashboard.setVerifyInputWhenFocusTarget(false);
         btnDashboard.addActionListener(this::btnDashboardActionPerformed);
 
-        btnLowongn.setBackground(new java.awt.Color(23, 43, 77));
-        btnLowongn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnLowongn.setForeground(new java.awt.Color(255, 255, 255));
-        btnLowongn.setText("           Lowongan Magang");
-        btnLowongn.setBorder(null);
-        btnLowongn.setBorderPainted(false);
-        btnLowongn.setContentAreaFilled(false);
-        btnLowongn.setFocusable(false);
-        btnLowongn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnLowongn.setMargin(new java.awt.Insets(20, 14, 3, 14));
-        btnLowongn.setVerifyInputWhenFocusTarget(false);
-        btnLowongn.addActionListener(this::btnLowongnActionPerformed);
+        btnDaftrLowongan.setBackground(new java.awt.Color(23, 43, 77));
+        btnDaftrLowongan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDaftrLowongan.setForeground(new java.awt.Color(255, 255, 255));
+        btnDaftrLowongan.setText("           Daftar Lowongan");
+        btnDaftrLowongan.setBorder(null);
+        btnDaftrLowongan.setBorderPainted(false);
+        btnDaftrLowongan.setContentAreaFilled(false);
+        btnDaftrLowongan.setFocusable(false);
+        btnDaftrLowongan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDaftrLowongan.setMargin(new java.awt.Insets(20, 14, 3, 14));
+        btnDaftrLowongan.setVerifyInputWhenFocusTarget(false);
+        btnDaftrLowongan.addActionListener(this::btnDaftrLowonganActionPerformed);
 
         btnPendaftaran.setBackground(new java.awt.Color(23, 43, 77));
         btnPendaftaran.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -206,18 +217,31 @@ public class MainFrame1 extends javax.swing.JFrame {
         btnPendaftaran.setVerifyInputWhenFocusTarget(false);
         btnPendaftaran.addActionListener(this::btnPendaftaranActionPerformed);
 
-        btnNilaiSaya.setBackground(new java.awt.Color(23, 43, 77));
-        btnNilaiSaya.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnNilaiSaya.setForeground(new java.awt.Color(255, 255, 255));
-        btnNilaiSaya.setText("           Nilai Saya");
-        btnNilaiSaya.setBorder(null);
-        btnNilaiSaya.setBorderPainted(false);
-        btnNilaiSaya.setContentAreaFilled(false);
-        btnNilaiSaya.setFocusable(false);
-        btnNilaiSaya.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnNilaiSaya.setMargin(new java.awt.Insets(20, 14, 3, 14));
-        btnNilaiSaya.setVerifyInputWhenFocusTarget(false);
-        btnNilaiSaya.addActionListener(this::btnNilaiSayaActionPerformed);
+        btnPenilaian.setBackground(new java.awt.Color(23, 43, 77));
+        btnPenilaian.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPenilaian.setForeground(new java.awt.Color(255, 255, 255));
+        btnPenilaian.setText("           Penilaian Saya");
+        btnPenilaian.setBorder(null);
+        btnPenilaian.setBorderPainted(false);
+        btnPenilaian.setContentAreaFilled(false);
+        btnPenilaian.setFocusable(false);
+        btnPenilaian.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnPenilaian.setMargin(new java.awt.Insets(20, 14, 3, 14));
+        btnPenilaian.setVerifyInputWhenFocusTarget(false);
+        btnPenilaian.addActionListener(this::btnPenilaianActionPerformed);
+
+        btnProfil.setBackground(new java.awt.Color(23, 43, 77));
+        btnProfil.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnProfil.setForeground(new java.awt.Color(255, 255, 255));
+        btnProfil.setText("           Profil Saya");
+        btnProfil.setBorder(null);
+        btnProfil.setBorderPainted(false);
+        btnProfil.setContentAreaFilled(false);
+        btnProfil.setFocusable(false);
+        btnProfil.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnProfil.setMargin(new java.awt.Insets(20, 14, 3, 14));
+        btnProfil.setVerifyInputWhenFocusTarget(false);
+        btnProfil.addActionListener(this::btnProfilActionPerformed);
 
         btnKeluar.setBackground(new java.awt.Color(23, 43, 77));
         btnKeluar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -246,10 +270,11 @@ public class MainFrame1 extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(PanelSidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnLogbook, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnLowongn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnDaftrLowongan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnPendaftaran, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnDashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnNilaiSaya, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnPenilaian, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnProfil, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnKeluar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -263,16 +288,18 @@ public class MainFrame1 extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLowongn, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnDaftrLowongan, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPendaftaran, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogbook, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnNilaiSaya, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnPenilaian, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnProfil, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(336, Short.MAX_VALUE))
+                .addContainerGap(283, Short.MAX_VALUE))
         );
 
         panelIsi.setBackground(new java.awt.Color(245, 247, 250));
@@ -308,28 +335,34 @@ public class MainFrame1 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLogbookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogbookActionPerformed
-        // TODO add your handling code here:
         aturTombolAktif(btnLogbook);
-        tampilkanHalaman(new LogbookPanel());
+        tampilkanHalaman(new com.mycompany.verify.magang.view.mahasiswa.LogbookPanel());
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnLogbookActionPerformed
 
-    private void btnLowongnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLowongnActionPerformed
+    private void btnDaftrLowonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftrLowonganActionPerformed
         // TODO add your handling code here:
-        aturTombolAktif(btnLowongn);
+        aturTombolAktif(btnDaftrLowongan);
 
-        tampilkanHalaman(new MhsPanel());
+//        tampilkanHalaman(new MhsPanel());
 
-    }//GEN-LAST:event_btnLowongnActionPerformed
+    }//GEN-LAST:event_btnDaftrLowonganActionPerformed
 
     private void btnPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPendaftaranActionPerformed
-        // TODO add your handling code here:
+        aturTombolAktif(btnPendaftaran);
+//        tampilkanHalaman(new DosenPanel());
+// TODO add your handling code here:
     }//GEN-LAST:event_btnPendaftaranActionPerformed
 
-    private void btnNilaiSayaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNilaiSayaActionPerformed
+    private void btnPenilaianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenilaianActionPerformed
         // TODO add your handling code here:
-        aturTombolAktif(btnNilaiSaya);
-        tampilkanHalaman(new PenilaianPanel());
-    }//GEN-LAST:event_btnNilaiSayaActionPerformed
+        aturTombolAktif(btnPenilaian);
+        tampilkanHalaman(new com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel());
+    }//GEN-LAST:event_btnPenilaianActionPerformed
+
+    private void btnProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfilActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnProfilActionPerformed
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         // TODO add your handling code here:
@@ -364,17 +397,18 @@ public class MainFrame1 extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainFrame1().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new MainFrameMhs().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PanelSidebar;
+    private javax.swing.JButton btnDaftrLowongan;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnKeluar;
     private javax.swing.JButton btnLogbook;
-    private javax.swing.JButton btnLowongn;
-    private javax.swing.JButton btnNilaiSaya;
     private javax.swing.JButton btnPendaftaran;
+    private javax.swing.JButton btnPenilaian;
+    private javax.swing.JButton btnProfil;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel panelIsi;
