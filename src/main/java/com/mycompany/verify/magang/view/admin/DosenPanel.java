@@ -3,20 +3,60 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.verify.magang.view.admin;
-
+import com.mycompany.verify.magang.dao.DosenDAO;
+import com.mycompany.verify.magang.model.Dosen;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author User
  */
 public class DosenPanel extends javax.swing.JPanel {
-
+    private DosenDAO dosenDAO = new DosenDAO();
     /**
      * Creates new form MhsPanel
      */
     public DosenPanel() {
         initComponents();
+        tampilkanDataDosen();
     }
+    private void tampilkanDataDosen() {
+        DefaultTableModel model = new DefaultTableModel();
 
+    model.addColumn("ID");
+    model.addColumn("NIP");
+    model.addColumn("Nama");
+    model.addColumn("Bidang Keahlian");
+    model.addColumn("No HP");
+    model.addColumn("Email");
+
+        try {
+            List<Dosen> data = dosenDAO.findAll();
+
+            for (Dosen d : data) {
+                model.addRow(new Object[]{
+                    d.getId(),
+                    d.getNip(),
+                    d.getNama(),
+                    d.getBidangKeahlian(),
+                    d.getNoHp(),
+                    d.getEmail()
+                });
+            }
+
+            jTable1.setModel(model);
+
+            // Sembunyikan kolom ID
+            jTable1.getColumnModel().getColumn(0).setMinWidth(0);
+            jTable1.getColumnModel().getColumn(0).setMaxWidth(0);
+            jTable1.getColumnModel().getColumn(0).setWidth(0);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,16 +66,18 @@ public class DosenPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        cariDataDosen = new javax.swing.JTextField();
+        btnUbah = new javax.swing.JButton();
+        btnTambah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+
+        jButton1.setText("Tambah");
 
         setBackground(new java.awt.Color(245, 247, 250));
         setPreferredSize(new java.awt.Dimension(696, 231));
@@ -49,26 +91,27 @@ public class DosenPanel extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTextField1.setText("Cari data.....");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        cariDataDosen.setText("Cari data.....");
+        cariDataDosen.addActionListener(this::cariDataDosenActionPerformed);
 
-        jButton1.setText("Tambah");
+        btnUbah.setText("Ubah");
+        btnUbah.addActionListener(this::btnUbahActionPerformed);
 
-        jButton2.setText("Ubah");
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(this::btnTambahActionPerformed);
 
-        jButton3.setText("Reset Password");
-
-        jButton4.setText("Hapus");
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(this::btnHapusActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "NIp", "Nama", "Bidang Keahlian", "Angkatan", "No. HP", "Email"
+                "NIP", "Nama", "Bidang Keahlian", "No. HP", "Email"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -78,7 +121,6 @@ public class DosenPanel extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(2).setResizable(false);
             jTable1.getColumnModel().getColumn(3).setResizable(false);
             jTable1.getColumnModel().getColumn(4).setResizable(false);
-            jTable1.getColumnModel().getColumn(5).setResizable(false);
         }
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -89,15 +131,13 @@ public class DosenPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTextField1)
-                        .addGap(315, 315, 315)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton4))
+                        .addComponent(cariDataDosen)
+                        .addGap(416, 416, 416)
+                        .addComponent(btnTambah)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnUbah)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnHapus))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 875, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
@@ -106,11 +146,11 @@ public class DosenPanel extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField1)
-                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(cariDataDosen)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnHapus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnUbah, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnTambah)))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 537, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
@@ -141,21 +181,120 @@ public class DosenPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void cariDataDosenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cariDataDosenActionPerformed
+    DefaultTableModel model = new DefaultTableModel();
+
+    model.addColumn("ID");
+    model.addColumn("NIP");
+    model.addColumn("Nama");
+    model.addColumn("Bidang Keahlian");
+    model.addColumn("No HP");
+    model.addColumn("Email");
+
+    try {
+        String keyword = cariDataDosen.getText().trim();
+        List<Dosen> data = dosenDAO.search(keyword);
+
+        for (Dosen d : data) {
+            model.addRow(new Object[]{
+                d.getId(),
+                d.getNip(),
+                d.getNama(),
+                d.getBidangKeahlian(),
+                d.getNoHp(),
+                d.getEmail()
+            });
+        }
+
+        jTable1.setModel(model);
+
+        // Sembunyikan kolom ID
+        jTable1.getColumnModel().getColumn(0).setMinWidth(0);
+        jTable1.getColumnModel().getColumn(0).setMaxWidth(0);
+        jTable1.getColumnModel().getColumn(0).setWidth(0);
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this,
+                "Gagal mencari data: " + e.getMessage());
+    }
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_cariDataDosenActionPerformed
+
+    
+    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
+    int baris = jTable1.getSelectedRow();
+
+    if (baris == -1) {
+        JOptionPane.showMessageDialog(this,
+                "Pilih data dosen yang ingin diubah!");
+        return;
+    }
+
+    // Mengambil ID dari kolom pertama tabel
+    int idDosen = Integer.parseInt(
+            jTable1.getValueAt(baris, 0).toString()
+    );
+
+    FormDosen form = new FormDosen(
+            idDosen,
+            () -> tampilkanDataDosen()
+    );
+
+    form.setVisible(true);
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnUbahActionPerformed
+
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+    FormDosen form = new FormDosen(() -> tampilkanDataDosen());
+    form.setVisible(true); 
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+    int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih data dosen yang ingin dihapus!");
+            return;
+        }
+
+        int konfirmasi = JOptionPane.showConfirmDialog(this,
+                "Apakah kamu yakin ingin menghapus data dosen ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            try {
+                // Mengambil ID dari kolom pertama
+                int idDosen = Integer.parseInt(
+                        jTable1.getValueAt(baris, 0).toString()
+                );
+
+                dosenDAO.delete(idDosen);
+
+                JOptionPane.showMessageDialog(this,
+                        "Data dosen berhasil dihapus!");
+
+                tampilkanDataDosen();
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal menghapus data: " + e.getMessage());
+            }
+        } 
+    }//GEN-LAST:event_btnHapusActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JTextField cariDataDosen;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }

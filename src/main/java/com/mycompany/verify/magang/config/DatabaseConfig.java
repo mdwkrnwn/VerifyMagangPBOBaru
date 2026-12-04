@@ -24,7 +24,7 @@ public final class DatabaseConfig {
 
     private static final String DEFAULT_HOST = "localhost";
     private static final String DEFAULT_PORT = "3306";
-    private static final String DEFAULT_NAME = "verify_magang";
+    private static final String DEFAULT_NAME = "verify_magang_pbo";
     private static final String DEFAULT_USER = "root";
     private static final String DEFAULT_PASSWORD = "";
     private static final String DEFAULT_PARAMS =
