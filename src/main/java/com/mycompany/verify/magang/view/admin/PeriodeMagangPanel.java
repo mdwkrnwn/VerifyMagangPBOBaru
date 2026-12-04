@@ -4,19 +4,126 @@
  */
 package com.mycompany.verify.magang.view.admin;
 
+import com.mycompany.verify.magang.model.PeriodeMagang;
+import com.mycompany.verify.magang.service.PeriodeMagangService;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 /**
  *
  * @author User
  */
 public class PeriodeMagangPanel extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PeriodeMagangPanel.class.getName());
+
+    private final PeriodeMagangService periodeService = new PeriodeMagangService();
 
     /**
      * Creates new form PeriodeMagangPanel
      */
     public PeriodeMagangPanel() {
         initComponents();
+        aturTabel();
+        muatDataPeriode("");
+    }
+
+    private void aturTabel() {
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[]{
+                    "ID",
+                    "No",
+                    "Nama Periode",
+                    "Tahun Akademik",
+                    "Semester",
+                    "Tanggal Mulai",
+                    "Tanggal Selesai",
+                    "Status"
+                }, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblPeriode.setModel(model);
+
+        // Sembunyikan kolom ID
+        tblPeriode.getColumnModel().getColumn(0).setMinWidth(0);
+        tblPeriode.getColumnModel().getColumn(0).setMaxWidth(0);
+        tblPeriode.getColumnModel().getColumn(0).setWidth(0);
+    }
+
+    private void muatDataPeriode(String keyword) {
+        try {
+            List<PeriodeMagang> daftar = periodeService.daftarSemua();
+
+            DefaultTableModel model
+                    = (DefaultTableModel) tblPeriode.getModel();
+
+            model.setRowCount(0);
+
+            int no = 1;
+
+            String cari = keyword == null
+                    ? ""
+                    : keyword.trim().toLowerCase();
+
+            for (PeriodeMagang periode : daftar) {
+
+                String nama = periode.getNama() == null
+                        ? ""
+                        : periode.getNama().toLowerCase();
+
+                String tahun = periode.getTahunAkademik() == null
+                        ? ""
+                        : periode.getTahunAkademik().toLowerCase();
+
+                if (!nama.contains(cari) && !tahun.contains(cari)) {
+                    continue;
+                }
+
+                model.addRow(new Object[]{
+                    periode.getId(),
+                    no++,
+                    periode.getNama(),
+                    periode.getTahunAkademik(),
+                    periode.getSemester(),
+                    periode.getTanggalMulai(),
+                    periode.getTanggalSelesai(),
+                    periode.isAktif() ? "Aktif" : "Tidak Aktif"
+                });
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal memuat data periode: " + e.getMessage(),
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private int getSelectedPeriodeId() {
+        int selectedRow = tblPeriode.getSelectedRow();
+
+        if (selectedRow == -1) {
+            throw new IllegalArgumentException(
+                    "Pilih periode terlebih dahulu."
+            );
+        }
+
+        int modelRow = tblPeriode.convertRowIndexToModel(selectedRow);
+
+        return Integer.parseInt(
+                tblPeriode.getModel().getValueAt(modelRow, 0).toString()
+        );
     }
 
     /**
@@ -28,21 +135,224 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblJudul = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txtCari = new javax.swing.JTextField();
+        btnCari = new javax.swing.JButton();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnRefresh = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblPeriode = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblJudul.setText("Periode Magang");
+
+        jLabel2.setText("Kelola Periode Pelaksanaan Magang");
+
+        jLabel3.setText("Cari Periode");
+
+        txtCari.addActionListener(this::txtCariActionPerformed);
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(this::btnCariActionPerformed);
+
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(this::btnTambahActionPerformed);
+
+        btnUbah.setText("Ubah");
+        btnUbah.addActionListener(this::btnUbahActionPerformed);
+
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(this::btnHapusActionPerformed);
+
+        btnRefresh.setText("Refresh");
+        btnRefresh.addActionListener(this::btnRefreshActionPerformed);
+
+        tblPeriode.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "No", "Periode", "Tahun", "Semester", "Tanggal Mulai", "Tanggal Selesai", "Status"
+            }
+        ));
+        jScrollPane1.setViewportView(tblPeriode);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(155, 155, 155)
+                .addComponent(lblJudul)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnTambah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnUbah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnHapus)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtCari)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnCari)
+                        .addGap(7, 7, 7))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnRefresh)
+                        .addContainerGap())))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 11, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblJudul)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnRefresh))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
+        muatDataPeriode(txtCari.getText());
+    }//GEN-LAST:event_txtCariActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        txtCari.setText("");
+        muatDataPeriode("");
+    }//GEN-LAST:event_btnRefreshActionPerformed
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        muatDataPeriode(txtCari.getText());
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+        PeriodeMagangForm form = new PeriodeMagangForm();
+
+        form.setLocationRelativeTo(this);
+
+        form.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if (form.isBerhasilDisimpan()) {
+                    txtCari.setText("");
+                    muatDataPeriode("");
+                }
+            }
+        });
+
+        form.setVisible(true);
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
+        try {
+            int id = getSelectedPeriodeId();
+
+            PeriodeMagang periode = periodeService.detail(id)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                    "Data periode tidak ditemukan."
+            ));
+
+            PeriodeMagangForm form = new PeriodeMagangForm();
+
+            form.setDataPeriode(periode);
+            form.setLocationRelativeTo(this);
+
+            form.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (form.isBerhasilDisimpan()) {
+                        txtCari.setText("");
+                        muatDataPeriode("");
+                    }
+                }
+            });
+
+            form.setVisible(true);
+
+        } catch (SQLException | IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Informasi",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnUbahActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+        try {
+            int id = getSelectedPeriodeId();
+
+            int konfirmasi = JOptionPane.showConfirmDialog(
+                    this,
+                    "Apakah Anda yakin ingin menghapus periode ini?",
+                    "Konfirmasi Hapus",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (konfirmasi != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            periodeService.hapusPeriode(id);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Periode berhasil dihapus."
+            );
+
+            muatDataPeriode("");
+
+        } catch (SQLException | IllegalArgumentException
+                | IllegalStateException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Gagal Menghapus",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnHapusActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +380,16 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblJudul;
+    private javax.swing.JTable tblPeriode;
+    private javax.swing.JTextField txtCari;
     // End of variables declaration//GEN-END:variables
 }

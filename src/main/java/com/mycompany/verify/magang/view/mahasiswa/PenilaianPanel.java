@@ -4,9 +4,8 @@
  */
 package com.mycompany.verify.magang.view.mahasiswa;
 
-import com.mycompany.verify.magang.service.PenilaianService;
-import com.mycompany.verify.magang.view.admin.*;
 import com.mycompany.verify.magang.model.PenilaianMagang;
+import com.mycompany.verify.magang.service.PenilaianService;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -187,7 +186,6 @@ public class PenilaianPanel extends javax.swing.JPanel {
         jLabel6.setText("Nilai Mitra (40%)");
 
         lblNilaiMitra.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblNilaiMitra.setForeground(new java.awt.Color(0, 0, 0));
         lblNilaiMitra.setText("88,00");
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -195,11 +193,9 @@ public class PenilaianPanel extends javax.swing.JPanel {
         jLabel8.setText("Nilai Dosen (60%)");
 
         lblNilaiDosen.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblNilaiDosen.setForeground(new java.awt.Color(0, 0, 0));
         lblNilaiDosen.setText("85,00");
 
         lblTglPenilaian.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTglPenilaian.setForeground(new java.awt.Color(0, 0, 0));
         lblTglPenilaian.setText("25-06-2026");
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -211,7 +207,6 @@ public class PenilaianPanel extends javax.swing.JPanel {
         jLabel12.setText("CATATAN PENILAIAN");
 
         lblCatatan.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblCatatan.setForeground(new java.awt.Color(0, 0, 0));
         lblCatatan.setText("Mahasiswa disiplin dan mampu menyelesaikan tugasnya dengan baik.");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -287,7 +282,6 @@ public class PenilaianPanel extends javax.swing.JPanel {
         jLabel14.setText("Riwayat Penilaian");
 
         tglRiwayat.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        tglRiwayat.setForeground(new java.awt.Color(0, 0, 0));
         tglRiwayat.setText("25-06-2025");
 
         lblNilaiAkhirRiwayat.setFont(new java.awt.Font("Poppins", 1, 12)); // NOI18N
@@ -338,7 +332,7 @@ public class PenilaianPanel extends javax.swing.JPanel {
                     .addComponent(jLabel2)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -351,11 +345,9 @@ public class PenilaianPanel extends javax.swing.JPanel {
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
-
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;

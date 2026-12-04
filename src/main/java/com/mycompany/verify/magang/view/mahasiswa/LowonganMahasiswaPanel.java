@@ -4,19 +4,90 @@
  */
 package com.mycompany.verify.magang.view.mahasiswa;
 
+import com.mycompany.verify.magang.model.LowonganMagang;
+import com.mycompany.verify.magang.service.LowonganService;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import com.mycompany.verify.magang.app.SessionManager;
+
 /**
  *
  * @author User
  */
 public class LowonganMahasiswaPanel extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LowonganMahasiswaPanel.class.getName());
+
+    private final LowonganService lowonganService = new LowonganService();
 
     /**
      * Creates new form LowonganMahasiswaPanel
      */
     public LowonganMahasiswaPanel() {
         initComponents();
+        aturTabel();
+        muatDataLowongan("");
+    }
+
+    private void aturTabel() {
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[]{
+                    "ID", "No", "Posisi", "Mitra", "Lokasi",
+                    "Kuota", "Tanggal Tutup", "Status"
+                }, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblLowongan.setModel(model);
+
+        // Sembunyikan kolom ID
+        tblLowongan.getColumnModel().getColumn(0).setMinWidth(0);
+        tblLowongan.getColumnModel().getColumn(0).setMaxWidth(0);
+        tblLowongan.getColumnModel().getColumn(0).setWidth(0);
+    }
+
+    private void muatDataLowongan(String keyword) {
+        try {
+            List<LowonganMagang> daftar;
+
+            if (keyword == null || keyword.trim().isEmpty()) {
+                daftar = lowonganService.daftarSemuaLowongan();
+            } else {
+                daftar = lowonganService.cariLowongan(keyword.trim());
+            }
+
+            DefaultTableModel model = (DefaultTableModel) tblLowongan.getModel();
+            model.setRowCount(0);
+
+            int no = 1;
+
+            for (LowonganMagang lowongan : daftar) {
+                model.addRow(new Object[]{
+                    lowongan.getId(),
+                    no++,
+                    lowongan.getJudul(),
+                    lowongan.getNamaMitra(),
+                    lowongan.getLokasi(),
+                    lowongan.getKuota(),
+                    lowongan.getTanggalTutup(),
+                    lowongan.getStatus()
+                });
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal memuat data lowongan: " + e.getMessage(),
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     /**
@@ -28,21 +99,178 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblJudul = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txtCari = new javax.swing.JTextField();
+        btnCari = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblLowongan = new javax.swing.JTable();
+        cmbPeriode = new javax.swing.JComboBox<>();
+        cmbFilter = new javax.swing.JComboBox<>();
+        btnRefresh = new javax.swing.JButton();
+        btnDetail = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblJudul.setText("Lowongan Magang");
+
+        jLabel2.setText("Daftar Lowongan Magang yang Tersedia");
+
+        jLabel3.setText("Cari Lowongan");
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(this::btnCariActionPerformed);
+
+        tblLowongan.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "No", "Posisi", "Mitra", "Lokasi", "Kuota", "Tanggal Tutup", "Status"
+            }
+        ));
+        jScrollPane1.setViewportView(tblLowongan);
+
+        cmbPeriode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        btnRefresh.setText("Refresh");
+        btnRefresh.addActionListener(this::btnRefreshActionPerformed);
+
+        btnDetail.setText("Detail");
+        btnDetail.addActionListener(this::btnDetailActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(148, 148, 148)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(lblJudul)
+                                .addGap(58, 58, 58)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 548, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtCari)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCari))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(cmbPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnDetail))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnRefresh)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblJudul)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDetail))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnRefresh)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        muatDataLowongan(txtCari.getText());
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void btnDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetailActionPerformed
+        int selectedRow = tblLowongan.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih lowongan terlebih dahulu.",
+                    "Informasi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            int modelRow = tblLowongan.convertRowIndexToModel(selectedRow);
+
+            int id = Integer.parseInt(
+                    tblLowongan.getModel().getValueAt(modelRow, 0).toString()
+            );
+
+            LowonganMagang lowongan = lowonganService.detailLowongan(id)
+                    .orElseThrow(()
+                            -> new IllegalArgumentException("Lowongan tidak ditemukan.")
+                    );
+
+            String detail = "POSISI MAGANG\n"
+                    + lowongan.getJudul() + "\n\n"
+                    + "MITRA: " + lowongan.getNamaMitra() + "\n"
+                    + "LOKASI: " + lowongan.getLokasi() + "\n"
+                    + "KUOTA: " + lowongan.getKuota() + "\n"
+                    + "TUNJANGAN: " + lowongan.getTunjangan() + "\n"
+                    + "STATUS: " + lowongan.getStatus() + "\n"
+                    + "TANGGAL BUKA: " + lowongan.getTanggalBuka() + "\n"
+                    + "TANGGAL TUTUP: " + lowongan.getTanggalTutup() + "\n\n"
+                    + "DESKRIPSI:\n" + lowongan.getDeskripsi() + "\n\n"
+                    + "PERSYARATAN:\n" + lowongan.getPersyaratan();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    detail,
+                    "Detail Lowongan Magang",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (SQLException | IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnDetailActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        txtCari.setText("");
+        muatDataLowongan("");
+    }//GEN-LAST:event_btnRefreshActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +298,16 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnDetail;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JComboBox<String> cmbFilter;
+    private javax.swing.JComboBox<String> cmbPeriode;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblJudul;
+    private javax.swing.JTable tblLowongan;
+    private javax.swing.JTextField txtCari;
     // End of variables declaration//GEN-END:variables
 }
