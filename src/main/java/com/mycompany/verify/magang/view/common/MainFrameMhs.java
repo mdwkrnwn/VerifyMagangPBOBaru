@@ -5,9 +5,18 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
+<<<<<<< Updated upstream:src/main/java/com/mycompany/verify/magang/view/common/MainFrameMhs.java
 
 import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 //import com.mycompany.verify.magang.view.admin.PenilaianPanel;
+=======
+import com.mycompany.verify.magang.view.admin.MhsPanel;
+import com.mycompany.verify.magang.view.admin.PeriodeMagangPanel;
+import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
+import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
+//import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
+//import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
+>>>>>>> Stashed changes:src/main/java/com/mycompany/verify/magang/view/common/MainFrame1.java
 import java.awt.Color;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
