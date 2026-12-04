@@ -5,9 +5,11 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.DashboadAdmin;
+import com.mycompany.verify.magang.view.admin.PenilaianPanel;
+//import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import com.mycompany.verify.magang.view.admin.MhsPanel;
 import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
-import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
+//import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
 //import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
 //import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
 import java.awt.Color;
