@@ -10,19 +10,44 @@ import javax.swing.SwingUtilities;
 import com.mycompany.verify.magang.dao.MitraDAO;
 import javax.swing.JOptionPane;
 import java.sql.SQLException;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 /**
  *
  * @author User
  */
-public class MitraPanel extends javax.swing.JPanel {
-    private MitraDAO mitraDAO = new MitraDAO();
-    /**
-     * Creates new form MhsPanel
-     */
+    public class MitraPanel extends javax.swing.JPanel {
+        private MitraDAO mitraDAO = new MitraDAO();
+        /**
+         * Creates new form MhsPanel
+         */
     public MitraPanel() {
         initComponents();
+
+        cariDataMitra.setText("");
+
+        cariDataMitra.getDocument().addDocumentListener(
+            new DocumentListener() {
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+            }
+        );
+
         tampilkanDataMitra();
     }
+        
     
     private void tampilkanDataMitra() {
         DefaultTableModel model = new DefaultTableModel();
@@ -75,7 +100,7 @@ public class MitraPanel extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jTextField1 = new javax.swing.JTextField();
+        cariDataMitra = new javax.swing.JTextField();
         btnTambah = new javax.swing.JButton();
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
@@ -94,8 +119,8 @@ public class MitraPanel extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTextField1.setText("Cari data.....");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        cariDataMitra.setText("Cari data.....");
+        cariDataMitra.addActionListener(this::cariDataMitraActionPerformed);
 
         btnTambah.setText("Tambah");
         btnTambah.addActionListener(this::btnTambahActionPerformed);
@@ -135,7 +160,7 @@ public class MitraPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTextField1)
+                        .addComponent(cariDataMitra)
                         .addGap(410, 410, 410)
                         .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -150,7 +175,7 @@ public class MitraPanel extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField1)
+                    .addComponent(cariDataMitra)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnHapus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnUbah)
@@ -185,7 +210,7 @@ public class MitraPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void cariDataMitraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cariDataMitraActionPerformed
     DefaultTableModel model = new DefaultTableModel();
 
     model.addColumn("ID");
@@ -197,7 +222,7 @@ public class MitraPanel extends javax.swing.JPanel {
     model.addColumn("Status");
 
         try {
-            String keyword = jTextField1.getText().trim();
+            String keyword = cariDataMitra.getText().trim();
 
             List<Mitra> data = mitraDAO.search(keyword);
 
@@ -224,7 +249,7 @@ public class MitraPanel extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this,
                     "Gagal mencari data mitra: " + e.getMessage());
         }    // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_cariDataMitraActionPerformed
 
     private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
         int baris = jTable1.getSelectedRow();
@@ -312,11 +337,11 @@ public class MitraPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnTambah;
     private javax.swing.JButton btnUbah;
+    private javax.swing.JTextField cariDataMitra;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
