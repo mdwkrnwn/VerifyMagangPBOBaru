@@ -458,6 +458,7 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         // TODO add your handling code here:
+        com.mycompany.verify.magang.view.common.Logout.konfirmasi(this);
     }//GEN-LAST:event_btnKeluarActionPerformed
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
