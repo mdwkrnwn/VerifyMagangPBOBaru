@@ -1,77 +1,68 @@
 package com.mycompany.verify.magang.service;
 
-import com.mycompany.verify.magang.dao.MahasiswaDAO;
-import com.mycompany.verify.magang.dao.UserDAO;
+import com.mycompany.verify.magang.dao.*;
 import com.mycompany.verify.magang.model.Mahasiswa;
 import com.mycompany.verify.magang.model.User;
-
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
 public class MahasiswaService {
 
-    private final UserDAO userDAO;
-    private final MahasiswaDAO mahasiswaDAO;
+    private final AkunRepository akunRepo;
+    private final MahasiswaRepository mahasiswaRepo;
+    private final PasswordHasher hasher;
+    private final MahasiswaValidator validator;
 
     public MahasiswaService() {
-        this(new UserDAO(), new MahasiswaDAO());
+        this(new UserDAO(), new MahasiswaDAO(), new Sha256PasswordHasher(), new MahasiswaValidator());
     }
 
-    public MahasiswaService(UserDAO userDAO, MahasiswaDAO mahasiswaDAO) {
-        this.userDAO = userDAO;
-        this.mahasiswaDAO = mahasiswaDAO;
+    public MahasiswaService(AkunRepository akunRepo, MahasiswaRepository mahasiswaRepo,
+            PasswordHasher hasher, MahasiswaValidator validator) {
+        this.akunRepo = akunRepo;
+        this.mahasiswaRepo = mahasiswaRepo;
+        this.hasher = hasher;
+        this.validator = validator;
     }
 
     public List<Mahasiswa> daftarMahasiswa() throws SQLException {
-        return mahasiswaDAO.findAll();
+        return mahasiswaRepo.findAll();
     }
 
     public List<Mahasiswa> cari(String keyword) throws SQLException {
         if (keyword == null || keyword.trim().isEmpty()) {
-            return mahasiswaDAO.findAll();
+            return mahasiswaRepo.findAll();
         }
-        return mahasiswaDAO.cari(keyword.trim());
+        return mahasiswaRepo.cari(keyword.trim());
     }
 
     public Optional<Mahasiswa> cariBerdasarkanUserId(int userId) throws SQLException {
-        return mahasiswaDAO.findByUserId(userId);
+        return mahasiswaRepo.findByUserId(userId);
     }
 
     public Mahasiswa tambah(Mahasiswa mahasiswa, String username, String password) throws SQLException {
-        validasi(mahasiswa);
-
+        validator.validasi(mahasiswa);
         username = username == null ? "" : username.trim();
-        if (username.isEmpty()) {
-            throw new IllegalStateException("Username wajib diisi.");
-        }
-        if (username.length() < 4) {
-            throw new IllegalStateException("Username minimal 4 karakter.");
-        }
-        if (username.contains(" ")) {
-            throw new IllegalStateException("Username tidak boleh mengandung spasi.");
-        }
-        if (password == null || password.length() < 6) {
-            throw new IllegalStateException("Password minimal 6 karakter.");
-        }
-        if (userDAO.isUsernameDipakai(username)) {
+        validator.validasiAkun(username, password);
+
+        if (akunRepo.isUsernameDipakai(username)) {
             throw new IllegalStateException("Username sudah dipakai akun lain.");
         }
-        if (mahasiswaDAO.findByNim(mahasiswa.getNim()).isPresent()) {
+        if (mahasiswaRepo.findByNim(mahasiswa.getNim()).isPresent()) {
             throw new IllegalStateException("NIM sudah terdaftar.");
         }
 
         User user = new User();
         user.setUsername(username);
-        user.setPassword(PasswordUtil.hash(password));
+        user.setPassword(hasher.hash(password));
         user.setRole(User.ROLE_MAHASISWA);
         user.setNamaLengkap(mahasiswa.getNama());
         user.setAktif(true);
 
         try {
-            int id = mahasiswaDAO.tambahDenganAkun(user, mahasiswa);
+            int id = mahasiswaRepo.tambahDenganAkun(user, mahasiswa);
             mahasiswa.setId(id);
             mahasiswa.setUserId(user.getId());
             mahasiswa.setUsername(username);
@@ -85,15 +76,14 @@ public class MahasiswaService {
         if (mahasiswa.getId() <= 0) {
             throw new IllegalStateException("Pilih data mahasiswa yang mau diubah.");
         }
-        validasi(mahasiswa);
+        validator.validasi(mahasiswa);
 
-        Optional<Mahasiswa> pemilikNim = mahasiswaDAO.findByNim(mahasiswa.getNim());
-        if (pemilikNim.isPresent() && pemilikNim.get().getId() != mahasiswa.getId()) {
+        Optional<Mahasiswa> pemilik = mahasiswaRepo.findByNim(mahasiswa.getNim());
+        if (pemilik.isPresent() && pemilik.get().getId() != mahasiswa.getId()) {
             throw new IllegalStateException("NIM sudah dipakai mahasiswa lain.");
         }
-
         try {
-            if (!mahasiswaDAO.update(mahasiswa)) {
+            if (!mahasiswaRepo.update(mahasiswa)) {
                 throw new IllegalStateException("Data mahasiswa tidak ditemukan.");
             }
         } catch (SQLIntegrityConstraintViolationException ex) {
@@ -105,11 +95,10 @@ public class MahasiswaService {
         if (mahasiswaId <= 0) {
             throw new IllegalStateException("Pilih data mahasiswa yang mau dihapus.");
         }
-        if (mahasiswaDAO.hitungPendaftaran(mahasiswaId) > 0) {
-            throw new IllegalStateException("Mahasiswa sudah punya pendaftaran magang, "
-                    + "hapus pendaftarannya dulu.");
+        if (mahasiswaRepo.hitungPendaftaran(mahasiswaId) > 0) {
+            throw new IllegalStateException("Mahasiswa sudah punya pendaftaran magang, hapus pendaftarannya dulu.");
         }
-        if (!mahasiswaDAO.hapus(mahasiswaId)) {
+        if (!mahasiswaRepo.hapus(mahasiswaId)) {
             throw new IllegalStateException("Data mahasiswa tidak ditemukan.");
         }
     }
@@ -121,37 +110,8 @@ public class MahasiswaService {
         if (passwordBaru == null || passwordBaru.length() < 6) {
             throw new IllegalStateException("Password baru minimal 6 karakter.");
         }
-        if (!userDAO.updatePassword(userId, PasswordUtil.hash(passwordBaru))) {
+        if (!akunRepo.updatePassword(userId, hasher.hash(passwordBaru))) {
             throw new IllegalStateException("Akun mahasiswa tidak ditemukan.");
         }
-    }
-
-    private void validasi(Mahasiswa mahasiswa) {
-        if (mahasiswa == null) {
-            throw new IllegalArgumentException("Data mahasiswa tidak boleh kosong.");
-        }
-
-        mahasiswa.setNama(rapikan(mahasiswa.getNama()));
-        mahasiswa.setNim(rapikan(mahasiswa.getNim()));
-        mahasiswa.setJurusan(rapikan(mahasiswa.getJurusan()));
-        mahasiswa.setNoHp(rapikan(mahasiswa.getNoHp()));
-        mahasiswa.setAlamat(rapikan(mahasiswa.getAlamat()));
-
-        if (mahasiswa.getNama().isEmpty()) {
-            throw new IllegalStateException("Nama wajib diisi.");
-        }
-        if (!mahasiswa.getNim().matches("\\d{8,20}")) {
-            throw new IllegalStateException("NIM harus berupa angka 8 sampai 20 digit.");
-        }
-        if (mahasiswa.getAngkatan() < 2000 || mahasiswa.getAngkatan() > LocalDate.now().getYear()) {
-            throw new IllegalStateException("Angkatan tidak valid.");
-        }
-        if (!mahasiswa.getNoHp().isEmpty() && !mahasiswa.getNoHp().matches("\\d{10,15}")) {
-            throw new IllegalStateException("No. HP harus berupa angka 10 sampai 15 digit.");
-        }
-    }
-
-    private String rapikan(String teks) {
-        return teks == null ? "" : teks.trim();
     }
 }
