@@ -2,6 +2,7 @@ package com.mycompany.verify.magang.dao;
 
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import com.mycompany.verify.magang.model.PenempatanMagang;
+import com.mycompany.verify.magang.repository.PenempatanRepository;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PenempatanDAO {
+public class PenempatanDAO implements PenempatanRepository {
 
     private static final String COLUMNS
             = "id, pendaftaran_id, dosen_id, mitra_id, tanggal_mulai, tanggal_selesai, status";

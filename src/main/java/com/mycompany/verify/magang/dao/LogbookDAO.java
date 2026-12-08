@@ -2,7 +2,7 @@ package com.mycompany.verify.magang.dao;
 
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import com.mycompany.verify.magang.model.LogbookHarian;
-
+import com.mycompany.verify.magang.repository.LogbookRepository;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -15,8 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class LogbookDAO {
-
+public class LogbookDAO implements LogbookRepository {
     private static final String COLUMNS =
             "id, penempatan_id, tanggal, jam_mulai, jam_selesai, kegiatan, kendala, "
             + "status_verifikasi, catatan_dosen";
