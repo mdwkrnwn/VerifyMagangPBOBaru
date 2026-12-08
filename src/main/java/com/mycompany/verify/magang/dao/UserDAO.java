@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class UserDAO {
+public class UserDAO implements UserLookup, AkunRepository{
 
     private static final String KOLOM = "id, username, password, role, nama_lengkap, email, aktif, created_at";
 
