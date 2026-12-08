@@ -1,16 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.verify.magang.model;
 
-/**
- *
- * @author User
- */
 public class Dosen {
+
     private int id;
-    private Integer userId;
     private String nip;
     private String nama;
     private String bidangKeahlian;
@@ -20,10 +12,9 @@ public class Dosen {
     public Dosen() {
     }
 
-    public Dosen(int id, Integer userId, String nip, String nama, String bidangKeahlian,
-            String noHp, String email) {
+    public Dosen(int id, String nip, String nama,
+            String bidangKeahlian, String noHp, String email) {
         this.id = id;
-        this.userId = userId;
         this.nip = nip;
         this.nama = nama;
         this.bidangKeahlian = bidangKeahlian;
@@ -37,14 +28,6 @@ public class Dosen {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public Integer getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Integer userId) {
-        this.userId = userId;
     }
 
     public String getNip() {
@@ -89,6 +72,8 @@ public class Dosen {
 
     @Override
     public String toString() {
-        return "Dosen{id=" + id + ", nip=" + nip + ", nama=" + nama + '}';
+        return "Dosen{id=" + id
+                + ", nip=" + nip
+                + ", nama=" + nama + '}';
     }
 }

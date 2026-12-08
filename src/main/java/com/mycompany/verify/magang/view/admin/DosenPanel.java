@@ -10,6 +10,8 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
+import com.mycompany.verify.magang.dao.DosenRepository;
+
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 /**
@@ -17,11 +19,18 @@ import javax.swing.event.DocumentListener;
  * @author User
  */
 public class DosenPanel extends javax.swing.JPanel {
-    private DosenDAO dosenDAO = new DosenDAO();
+    private final DosenRepository dosenDAO;
     /**
      * Creates new form MhsPanel
      */
+    
     public DosenPanel() {
+        this(new DosenDAO());
+    }
+
+    public DosenPanel(DosenRepository dosenDAO) {
+        this.dosenDAO = dosenDAO;
+
         initComponents();
 
         cariDataDosen.setText("");
@@ -47,6 +56,7 @@ public class DosenPanel extends javax.swing.JPanel {
 
         tampilkanDataDosen();
     }
+
     private void tampilkanDataDosen() {
         DefaultTableModel model = new DefaultTableModel();
 
