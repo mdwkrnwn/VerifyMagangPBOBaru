@@ -12,16 +12,23 @@ import javax.swing.JOptionPane;
 import java.sql.SQLException;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import com.mycompany.verify.magang.dao.MitraRepository;
 /**
  *
  * @author User
  */
     public class MitraPanel extends javax.swing.JPanel {
-        private MitraDAO mitraDAO = new MitraDAO();
+        private final MitraRepository mitraDAO;
         /**
          * Creates new form MhsPanel
          */
     public MitraPanel() {
+        this(new MitraDAO());
+    }
+
+    public MitraPanel(MitraRepository mitraDAO) {
+        this.mitraDAO = mitraDAO;
+
         initComponents();
 
         cariDataMitra.setText("");
@@ -47,7 +54,8 @@ import javax.swing.event.DocumentListener;
 
         tampilkanDataMitra();
     }
-        
+
+     
     
     private void tampilkanDataMitra() {
         DefaultTableModel model = new DefaultTableModel();
@@ -122,6 +130,8 @@ import javax.swing.event.DocumentListener;
         cariDataMitra.setText("Cari data.....");
         cariDataMitra.addActionListener(this::cariDataMitraActionPerformed);
 
+        btnTambah.setBackground(new java.awt.Color(51, 51, 255));
+        btnTambah.setForeground(new java.awt.Color(255, 255, 255));
         btnTambah.setText("Tambah");
         btnTambah.addActionListener(this::btnTambahActionPerformed);
 

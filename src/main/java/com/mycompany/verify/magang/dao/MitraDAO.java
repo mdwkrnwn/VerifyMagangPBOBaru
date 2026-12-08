@@ -18,7 +18,7 @@ import java.util.Optional;
  *
  * @author User
  */
-public class MitraDAO {
+public class MitraDAO implements MitraRepository {
     private static final String COLUMNS = "id, nama, bidang_usaha, alamat, kota, kontak_person, no_hp, email, aktif";
 
     /**

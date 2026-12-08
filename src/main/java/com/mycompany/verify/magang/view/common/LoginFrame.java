@@ -4,12 +4,23 @@
  */
 package com.mycompany.verify.magang.view.common;
 
+import com.mycompany.verify.magang.service.AuthService;
+
+import javax.swing.JOptionPane;
+import java.sql.SQLException;
+
 /**
  *
  * @author User
  */
 public class LoginFrame extends javax.swing.JFrame {
-    
+
+    private final AuthService authService = new AuthService();
+    private final java.util.Map<String, java.util.function.Supplier<javax.swing.JFrame>> halaman
+            = java.util.Map.of(
+                    com.mycompany.verify.magang.model.User.ROLE_ADMIN, MainFrame::new,
+                    com.mycompany.verify.magang.model.User.ROLE_MAHASISWA, MainFrameMhs::new);
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
 
     /**
@@ -39,15 +50,19 @@ public class LoginFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Login - VerifyMagang");
 
-        jLabel1.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
         jLabel1.setText("LOGIN - VerifyMagang");
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(153, 153, 153));
         jLabel2.setText("Masuk ke akun anda");
 
         jLabel3.setText("Username");
 
         jLabel4.setText("Password");
 
+        jButton1.setBackground(new java.awt.Color(0, 102, 255));
         jButton1.setText("Masuk");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -84,7 +99,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         pack();
@@ -93,6 +108,59 @@ public class LoginFrame extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        // 1. Ambil input username dan password
+        String username = jTextField1.getText().trim();
+        String password = jTextField2.getText();
+
+        // 2. Cek apakah input kosong
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Username dan password wajib diisi.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // 3. Proses autentikasi
+        try {
+            AuthService.LoginResult hasil
+                    = authService.login(username, password);
+
+            // 4. Jika login gagal
+            if (!hasil.isBerhasil()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        hasil.getPesan(),
+                        "Login Gagal",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+            SesiLogin.mulai(hasil.getUser(), hasil.getMahasiswaId());
+            // 5. Buka halaman sesuai role
+            javax.swing.JFrame main = halaman
+                    .getOrDefault(hasil.getUser().getRole(), MainFrameMhs::new)
+                    .get();
+            main.setLocationRelativeTo(null);
+            main.setVisible(true);
+            
+            // Tutup form login
+            this.dispose();
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Terjadi kesalahan saat mengakses database:\n"
+                    + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

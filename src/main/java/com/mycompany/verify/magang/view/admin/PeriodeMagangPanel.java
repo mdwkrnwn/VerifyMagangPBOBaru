@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.verify.magang.view.admin;
 
@@ -15,9 +15,9 @@ import java.awt.event.WindowEvent;
 
 /**
  *
- * @author User
+ * @author Valencza
  */
-public class PeriodeMagangPanel extends javax.swing.JFrame {
+public class PeriodeMagangPanel extends javax.swing.JPanel {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PeriodeMagangPanel.class.getName());
 
@@ -135,34 +135,28 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblJudul = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
         txtCari = new javax.swing.JTextField();
-        btnCari = new javax.swing.JButton();
+        lblJudul = new javax.swing.JLabel();
         btnTambah = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPeriode = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblJudul.setText("Periode Magang");
-
-        jLabel2.setText("Kelola Periode Pelaksanaan Magang");
-
-        jLabel3.setText("Cari Periode");
-
+        txtCari.setText("Cari Data....");
         txtCari.addActionListener(this::txtCariActionPerformed);
 
-        btnCari.setText("Cari");
-        btnCari.addActionListener(this::btnCariActionPerformed);
+        lblJudul.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        lblJudul.setForeground(new java.awt.Color(15, 30, 61));
+        lblJudul.setText("Periode Magang");
 
         btnTambah.setText("Tambah");
         btnTambah.addActionListener(this::btnTambahActionPerformed);
+
+        jLabel4.setForeground(new java.awt.Color(99, 115, 158));
+        jLabel4.setText("Kelola Periode Pelaksanaan Magang");
 
         btnUbah.setText("Ubah");
         btnUbah.addActionListener(this::btnUbahActionPerformed);
@@ -181,50 +175,37 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "No", "Periode", "Tahun", "Semester", "Tanggal Mulai", "Tanggal Selesai", "Status"
+                "No", "Periode", "Tahun", "Semester", "Mulai", "Selesai", "Status"
             }
         ));
         jScrollPane1.setViewportView(tblPeriode);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(155, 155, 155)
-                .addComponent(lblJudul)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel2))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnTambah)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnUbah)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnHapus)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtCari)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnCari)
-                        .addGap(7, 7, 7))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(btnRefresh)
-                        .addContainerGap())))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 11, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addGap(8, 8, 8)
+                                .addComponent(txtCari))
+                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING))
+                        .addGap(185, 185, 185)
+                        .addComponent(btnTambah)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnUbah)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnHapus)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRefresh))
+                    .addComponent(lblJudul)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 900, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -232,38 +213,23 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblJudul)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCari))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTambah)
                     .addComponent(btnUbah)
                     .addComponent(btnHapus)
-                    .addComponent(btnRefresh))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(btnRefresh)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(36, 36, 36)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(302, Short.MAX_VALUE))
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
         muatDataPeriode(txtCari.getText());
     }//GEN-LAST:event_txtCariActionPerformed
-
-    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-        txtCari.setText("");
-        muatDataPeriode("");
-    }//GEN-LAST:event_btnRefreshActionPerformed
-
-    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
-        muatDataPeriode(txtCari.getText());
-    }//GEN-LAST:event_btnCariActionPerformed
 
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
         PeriodeMagangForm form = new PeriodeMagangForm();
@@ -288,8 +254,8 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
             int id = getSelectedPeriodeId();
 
             PeriodeMagang periode = periodeService.detail(id)
-                    .orElseThrow(() -> new IllegalArgumentException(
-                    "Data periode tidak ditemukan."
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Data periode tidak ditemukan."
             ));
 
             PeriodeMagangForm form = new PeriodeMagangForm();
@@ -311,10 +277,10 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
 
         } catch (SQLException | IllegalArgumentException e) {
             JOptionPane.showMessageDialog(
-                    this,
-                    e.getMessage(),
-                    "Informasi",
-                    JOptionPane.WARNING_MESSAGE
+                this,
+                e.getMessage(),
+                "Informasi",
+                JOptionPane.WARNING_MESSAGE
             );
         }
     }//GEN-LAST:event_btnUbahActionPerformed
@@ -324,10 +290,10 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
             int id = getSelectedPeriodeId();
 
             int konfirmasi = JOptionPane.showConfirmDialog(
-                    this,
-                    "Apakah Anda yakin ingin menghapus periode ini?",
-                    "Konfirmasi Hapus",
-                    JOptionPane.YES_NO_OPTION
+                this,
+                "Apakah Anda yakin ingin menghapus periode ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION
             );
 
             if (konfirmasi != JOptionPane.YES_OPTION) {
@@ -337,56 +303,35 @@ public class PeriodeMagangPanel extends javax.swing.JFrame {
             periodeService.hapusPeriode(id);
 
             JOptionPane.showMessageDialog(
-                    this,
-                    "Periode berhasil dihapus."
+                this,
+                "Periode berhasil dihapus."
             );
 
             muatDataPeriode("");
 
         } catch (SQLException | IllegalArgumentException
-                | IllegalStateException e) {
+            | IllegalStateException e) {
             JOptionPane.showMessageDialog(
-                    this,
-                    e.getMessage(),
-                    "Gagal Menghapus",
-                    JOptionPane.ERROR_MESSAGE
+                this,
+                e.getMessage(),
+                "Gagal Menghapus",
+                JOptionPane.ERROR_MESSAGE
             );
         }
     }//GEN-LAST:event_btnHapusActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        txtCari.setText("");
+        muatDataPeriode("");
+    }//GEN-LAST:event_btnRefreshActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PeriodeMagangPanel().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCari;
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnTambah;
     private javax.swing.JButton btnUbah;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JTable tblPeriode;

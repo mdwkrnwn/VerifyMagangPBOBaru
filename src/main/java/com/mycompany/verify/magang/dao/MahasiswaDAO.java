@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class MahasiswaDAO {
+public class MahasiswaDAO implements MahasiswaRepository {
 
     private static final String KOLOM = "m.id, m.user_id, m.nim, m.nama, m.jurusan, m.angkatan, " + "m.no_hp, m.alamat, u.username";
 

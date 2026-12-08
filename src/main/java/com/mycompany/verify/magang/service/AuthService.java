@@ -1,7 +1,9 @@
 package com.mycompany.verify.magang.service;
 
 import com.mycompany.verify.magang.dao.MahasiswaDAO;
+import com.mycompany.verify.magang.dao.MahasiswaLookup;
 import com.mycompany.verify.magang.dao.UserDAO;
+import com.mycompany.verify.magang.dao.UserLookup;
 import com.mycompany.verify.magang.model.Mahasiswa;
 import com.mycompany.verify.magang.model.User;
 
@@ -10,16 +12,19 @@ import java.util.Optional;
 
 public class AuthService {
 
-    private final UserDAO userDAO;
-    private final MahasiswaDAO mahasiswaDAO;
+    private final UserLookup userRepo;
+    private final MahasiswaLookup mahasiswaRepo;
+    private final PasswordHasher hasher;
 
     public AuthService() {
-        this(new UserDAO(), new MahasiswaDAO());
+        this(new UserDAO(), new MahasiswaDAO(), new Sha256PasswordHasher());
     }
 
-    public AuthService(UserDAO userDAO, MahasiswaDAO mahasiswaDAO) {
-        this.userDAO = userDAO;
-        this.mahasiswaDAO = mahasiswaDAO;
+    public AuthService(UserLookup userRepo, MahasiswaLookup mahasiswaRepo,
+            PasswordHasher hasher) {
+        this.userRepo = userRepo;
+        this.mahasiswaRepo = mahasiswaRepo;
+        this.hasher = hasher;
     }
 
     public LoginResult login(String username, String password) throws SQLException {
@@ -29,13 +34,13 @@ public class AuthService {
             return LoginResult.gagal("Username dan password wajib diisi.");
         }
 
-        Optional<User> dicari = userDAO.findByUsername(nama);
+        Optional<User> dicari = userRepo.findByUsername(nama);
         if (dicari.isEmpty()) {
             return LoginResult.gagal("Username atau password salah.");
         }
 
         User user = dicari.get();
-        if (!PasswordUtil.cocok(password, user.getPassword())) {
+        if (!hasher.cocok(password, user.getPassword())) {
             return LoginResult.gagal("Username atau password salah.");
         }
         if (!user.isAktif()) {
@@ -44,7 +49,7 @@ public class AuthService {
 
         int mahasiswaId = 0;
         if (!user.isAdmin()) {
-            Optional<Mahasiswa> mahasiswa = mahasiswaDAO.findByUserId(user.getId());
+            Optional<Mahasiswa> mahasiswa = mahasiswaRepo.findByUserId(user.getId());
             if (mahasiswa.isEmpty()) {
                 return LoginResult.gagal("Akun belum terhubung ke data mahasiswa. Hubungi admin.");
             }

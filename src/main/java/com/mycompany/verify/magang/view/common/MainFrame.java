@@ -9,6 +9,8 @@ import com.mycompany.verify.magang.view.admin.DosenPanel;
 import com.mycompany.verify.magang.view.admin.LogbookPanel;
 import com.mycompany.verify.magang.view.admin.MhsPanel;
 import com.mycompany.verify.magang.view.admin.MitraPanel;
+import com.mycompany.verify.magang.view.admin.PeriodeMagangPanel;
+import com.mycompany.verify.magang.view.admin.LowonganPanel;
 import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 //import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import java.awt.Color;
@@ -425,15 +427,16 @@ public class MainFrame extends javax.swing.JFrame {
     private void btnDosenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDosenActionPerformed
         aturTombolAktif(btnDosen);
         tampilkanHalaman(new DosenPanel());
-// TODO add your handling code here:
     }//GEN-LAST:event_btnDosenActionPerformed
 
     private void btnPeriodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeriodeActionPerformed
-        // TODO add your handling code here:
+        aturTombolAktif(btnPeriode);
+        tampilkanHalaman(new PeriodeMagangPanel());
     }//GEN-LAST:event_btnPeriodeActionPerformed
 
     private void btnLowonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLowonganActionPerformed
-        // TODO add your handling code here:
+        aturTombolAktif(btnLowongan);
+        tampilkanHalaman(new LowonganPanel());
     }//GEN-LAST:event_btnLowonganActionPerformed
 
     private void btnPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPendaftaranActionPerformed
@@ -458,6 +461,7 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
         // TODO add your handling code here:
+        com.mycompany.verify.magang.view.common.Logout.konfirmasi(this);
     }//GEN-LAST:event_btnKeluarActionPerformed
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
