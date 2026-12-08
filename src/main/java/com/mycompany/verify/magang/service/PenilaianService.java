@@ -8,6 +8,8 @@ import com.mycompany.verify.magang.dao.PenempatanDAO;
 import com.mycompany.verify.magang.dao.PenilaianDAO;
 import com.mycompany.verify.magang.model.PenempatanMagang;
 import com.mycompany.verify.magang.model.PenilaianMagang;
+import com.mycompany.verify.magang.repository.PenilaianRepository;
+import com.mycompany.verify.magang.repository.PenempatanRepository;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -20,14 +22,17 @@ public class PenilaianService {
     private static final BigDecimal NILAI_MIN = BigDecimal.ZERO;
     private static final BigDecimal NILAI_MAKS = new BigDecimal("100");
 
-    private final PenilaianDAO penilaianDAO;
-    private final PenempatanDAO penempatanDAO;
+    private final PenilaianRepository penilaianDAO;
+    private final PenempatanRepository penempatanDAO;
 
     public PenilaianService() {
         this(new PenilaianDAO(), new PenempatanDAO());
     }
 
-    public PenilaianService(PenilaianDAO penilaianDAO, PenempatanDAO penempatanDAO) {
+    public PenilaianService(
+            PenilaianRepository penilaianDAO,
+            PenempatanRepository penempatanDAO) {
+
         this.penilaianDAO = penilaianDAO;
         this.penempatanDAO = penempatanDAO;
     }
