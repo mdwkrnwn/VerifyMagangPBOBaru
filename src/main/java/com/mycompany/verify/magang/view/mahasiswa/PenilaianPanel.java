@@ -8,6 +8,7 @@ import com.mycompany.verify.magang.model.PenilaianMagang;
 import com.mycompany.verify.magang.service.PenilaianService;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
+import com.mycompany.verify.magang.app.SessionManager;
 import java.util.List;
 import javax.swing.JOptionPane;
 
@@ -25,7 +26,7 @@ public class PenilaianPanel extends javax.swing.JPanel {
      */
     // Constructor sementara untuk pengujian
     public PenilaianPanel() {
-        this(1);
+        this(SessionManager.getMahasiswaId());
     }
 
 // Constructor utama

@@ -5,6 +5,7 @@
 package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.service.AuthService;
+import com.mycompany.verify.magang.app.SessionManager;
 
 import javax.swing.JOptionPane;
 import java.sql.SQLException;
@@ -44,25 +45,23 @@ public class LoginFrame extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
+        txtPassword = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Login - VerifyMagang");
 
-        jLabel1.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
+        jLabel1.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         jLabel1.setText("LOGIN - VerifyMagang");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(153, 153, 153));
         jLabel2.setText("Masuk ke akun anda");
 
         jLabel3.setText("Username");
 
+        jTextField1.setText(" ");
+
         jLabel4.setText("Password");
 
-        jButton1.setBackground(new java.awt.Color(0, 102, 255));
         jButton1.setText("Masuk");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -78,8 +77,8 @@ public class LoginFrame extends javax.swing.JFrame {
                     .addComponent(jLabel2)
                     .addComponent(jLabel1)
                     .addComponent(jTextField1)
-                    .addComponent(jTextField2)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 293, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 293, Short.MAX_VALUE)
+                    .addComponent(txtPassword))
                 .addContainerGap(42, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -95,11 +94,11 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         pack();
@@ -110,7 +109,7 @@ public class LoginFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
         // 1. Ambil input username dan password
         String username = jTextField1.getText().trim();
-        String password = jTextField2.getText();
+        String password = txtPassword.getText();
 
         // 2. Cek apakah input kosong
         if (username.isEmpty() || password.isEmpty()) {
@@ -138,14 +137,17 @@ public class LoginFrame extends javax.swing.JFrame {
                 );
                 return;
             }
-            SesiLogin.mulai(hasil.getUser(), hasil.getMahasiswaId());
+            SessionManager.login(
+                    hasil.getUser(),
+                    hasil.getMahasiswaId()
+            );
             // 5. Buka halaman sesuai role
             javax.swing.JFrame main = halaman
                     .getOrDefault(hasil.getUser().getRole(), MainFrameMhs::new)
                     .get();
             main.setLocationRelativeTo(null);
             main.setVisible(true);
-            
+
             // Tutup form login
             this.dispose();
 
@@ -195,6 +197,6 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JPasswordField txtPassword;
     // End of variables declaration//GEN-END:variables
 }

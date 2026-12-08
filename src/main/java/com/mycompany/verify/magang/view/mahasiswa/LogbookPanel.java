@@ -8,7 +8,9 @@ import com.mycompany.verify.magang.model.LogbookHarian;
 import com.mycompany.verify.magang.service.LogbookService;
 import java.awt.Color;
 
+import com.mycompany.verify.magang.model.PenempatanMagang;
 import java.sql.SQLException;
+
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -29,6 +31,9 @@ import javax.swing.JTextArea;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import com.mycompany.verify.magang.app.SessionManager;
+import com.mycompany.verify.magang.dao.PenempatanDAO;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
 /**
@@ -63,12 +68,36 @@ public class LogbookPanel extends javax.swing.JPanel {
      * Creates new form MhsPanel
      */
     public LogbookPanel() {
-        this(1, 1);
+        this(
+                SessionManager.getMahasiswaId(),
+                ambilPenempatanAktif(SessionManager.getMahasiswaId())
+        );
     }
 
     public LogbookPanel(int mahasiswaId) {
-        this(mahasiswaId, 1);
+        this(
+                mahasiswaId,
+                ambilPenempatanAktif(mahasiswaId)
+        );
+    }
 
+    private void nonaktifkanFormLogbook() {
+        btnTmbhLogbook.setEnabled(false);
+        btnUbah.setEnabled(false);
+        btnHapus.setEnabled(false);
+    }
+
+    private static int ambilPenempatanAktif(int mahasiswaId) {
+        try {
+            return new PenempatanDAO()
+                    .findAktifByMahasiswa(mahasiswaId)
+                    .map(PenempatanMagang::getId)
+                    .orElse(0);
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Gagal mengambil penempatan aktif mahasiswa.", e
+            );
+        }
     }
 
     public LogbookPanel(int mahasiswaId, int penempatanId) {
@@ -125,7 +154,12 @@ public class LogbookPanel extends javax.swing.JPanel {
 
         // Filter status
         cmbStatus.addActionListener(e -> terapkanFilter());
+        // Nonaktifkan tombol jika belum memiliki penempatan aktif
+        if (penempatanId <= 0) {
+            nonaktifkanFormLogbook();
+        }
 
+        // Tetap tampilkan riwayat logbook
         muatDataLogbook();
     }
 
@@ -460,7 +494,7 @@ public class LogbookPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbStatusActionPerformed
 
-   
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnTmbhLogbook;

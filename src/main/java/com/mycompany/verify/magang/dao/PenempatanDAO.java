@@ -82,6 +82,7 @@ public class PenempatanDAO implements PenempatanRepository {
         }
     }
 
+    @Override
     public Optional<PenempatanMagang> findById(int id) throws SQLException {
         String sql = SELECT_DETAIL + "WHERE pen.id = ?";
 

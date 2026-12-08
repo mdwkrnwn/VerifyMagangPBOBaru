@@ -7,6 +7,8 @@ package com.mycompany.verify.magang.view.common;
 import java.awt.Component;
 import java.awt.Window;
 import javax.swing.JOptionPane;
+
+import com.mycompany.verify.magang.app.SessionManager;
 import javax.swing.SwingUtilities;
 
 public final class Logout {
@@ -26,8 +28,7 @@ public final class Logout {
         if (window != null) {
             window.dispose();
         }
-        SesiLogin.hapus();
+        SessionManager.logout();
         new LoginFrame().setVisible(true);
     }
 }
-

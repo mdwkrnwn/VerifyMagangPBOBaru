@@ -7,6 +7,7 @@ package com.mycompany.verify.magang.view.mahasiswa;
 import com.mycompany.verify.magang.view.common.LoginFrame;
 import java.awt.Window;
 import javax.swing.JOptionPane;
+import com.mycompany.verify.magang.app.SessionManager;
 import javax.swing.SwingUtilities;
 import com.mycompany.verify.magang.dao.DashboardMahasiswaDAO;
 import com.mycompany.verify.magang.model.DashboardMahasiswa;
@@ -51,7 +52,7 @@ public class DashboardMahasiswaPanel extends javax.swing.JPanel {
 
     private void muatData() {
         try {
-            int mahasiswaId = SesiLogin.getMahasiswaId();
+            int mahasiswaId = SessionManager.getMahasiswaId();
             if (mahasiswaId <= 0) {
                 return;   // belum login (mis. panel dibuka langsung untuk tes)
             }

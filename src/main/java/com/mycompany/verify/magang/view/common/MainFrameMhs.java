@@ -6,6 +6,12 @@ package com.mycompany.verify.magang.view.common;
 
 import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 //import com.mycompany.verify.magang.view.mahasiswa.LogbookPanel;
+import com.mycompany.verify.magang.app.SessionManager;
+import com.mycompany.verify.magang.dao.PenempatanDAO;
+import com.mycompany.verify.magang.model.PenempatanMagang;
+import java.sql.SQLException;
+import java.util.Optional;
+import javax.swing.JOptionPane;
 //import com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel;
 import java.awt.Color;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
@@ -329,8 +335,42 @@ public class MainFrameMhs extends javax.swing.JFrame {
 
     private void btnLogbookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogbookActionPerformed
         aturTombolAktif(btnLogbook);
-        tampilkanHalaman(new com.mycompany.verify.magang.view.mahasiswa.LogbookPanel());
-        // TODO add your handling code here:
+
+        int mahasiswaId = SessionManager.getMahasiswaId();
+        int penempatanId = 0;
+        try {
+            PenempatanDAO penempatanDAO = new PenempatanDAO();
+
+            Optional<PenempatanMagang> penempatan
+                    = penempatanDAO.findAktifByMahasiswa(mahasiswaId);
+
+            if (penempatan.isPresent()) {
+                penempatanId = penempatan.get().getId();
+            } else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Anda belum memiliki penempatan magang aktif.\n"
+                        + "Halaman logbook hanya dapat dilihat.",
+                        "Informasi",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+            tampilkanHalaman(
+                    new com.mycompany.verify.magang.view.mahasiswa.LogbookPanel(
+                            mahasiswaId,
+                            penempatanId
+                    )
+            );
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal memuat penempatan magang: " + e.getMessage(),
+                    "Kesalahan Database",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }//GEN-LAST:event_btnLogbookActionPerformed
 
     private void btnDaftrLowonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDaftrLowonganActionPerformed
@@ -350,7 +390,14 @@ public class MainFrameMhs extends javax.swing.JFrame {
     private void btnPenilaianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenilaianActionPerformed
         // TODO add your handling code here:
         aturTombolAktif(btnPenilaian);
-        tampilkanHalaman(new com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel());
+
+        int mahasiswaId = SessionManager.getMahasiswaId();
+
+        tampilkanHalaman(
+                new com.mycompany.verify.magang.view.mahasiswa.PenilaianPanel(
+                        mahasiswaId
+                )
+        );
     }//GEN-LAST:event_btnPenilaianActionPerformed
 
     private void btnProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfilActionPerformed
