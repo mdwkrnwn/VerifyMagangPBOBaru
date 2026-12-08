@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.verify.magang.dao;
+import com.mycompany.verify.magang.repository.MitraRepository;
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import com.mycompany.verify.magang.model.Mitra;
 

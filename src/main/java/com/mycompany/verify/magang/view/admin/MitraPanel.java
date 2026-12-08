@@ -12,7 +12,7 @@ import javax.swing.JOptionPane;
 import java.sql.SQLException;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import com.mycompany.verify.magang.dao.MitraRepository;
+import com.mycompany.verify.magang.repository.MitraRepository;
 /**
  *
  * @author User

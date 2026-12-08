@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
 
-package com.mycompany.verify.magang.dao;
+package com.mycompany.verify.magang.repository;
 
 import com.mycompany.verify.magang.model.Dosen;
 import java.sql.SQLException;

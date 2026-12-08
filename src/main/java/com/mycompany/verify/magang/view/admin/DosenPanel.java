@@ -10,7 +10,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-import com.mycompany.verify.magang.dao.DosenRepository;
+import com.mycompany.verify.magang.repository.DosenRepository;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;

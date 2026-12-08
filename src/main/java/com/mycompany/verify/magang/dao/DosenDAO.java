@@ -1,5 +1,6 @@
 package com.mycompany.verify.magang.dao;
 
+import com.mycompany.verify.magang.repository.DosenRepository;
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import com.mycompany.verify.magang.model.Dosen;
 
