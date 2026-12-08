@@ -9,6 +9,7 @@ package com.mycompany.verify.magang.dao;
  * @author User
  */
 import com.mycompany.verify.magang.model.PenilaianMagang;
+import com.mycompany.verify.magang.repository.PenilaianRepository;
 import com.mycompany.verify.magang.model.PenempatanMagang;
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import java.math.BigDecimal;
@@ -23,8 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PenilaianDAO {
-
+public class PenilaianDAO implements PenilaianRepository {
+    
     private static final String COLUMNS
             = "id, penempatan_id, dosen_id, nilai_mitra, nilai_dosen, nilai_akhir, catatan, "
             + "tanggal_penilaian";
