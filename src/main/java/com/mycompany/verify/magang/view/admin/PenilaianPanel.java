@@ -176,7 +176,6 @@ public class PenilaianPanel extends javax.swing.JPanel {
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(this::btnHapusActionPerformed);
 
-        tblPenilaian.setBackground(new java.awt.Color(255, 255, 255));
         tblPenilaian.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -261,34 +260,35 @@ public class PenilaianPanel extends javax.swing.JPanel {
 
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
         // TODO add your handling code here:
-        FormPenilaian form = new FormPenilaian(this::muatDataPenilaian);
-        form.setLocationRelativeTo(this);
-        form.setVisible(true);
+    FormDosen form = new FormDosen(this::muatDataPenilaian);
+    form.setLocationRelativeTo(this);
+    form.setVisible(true);
+
     }//GEN-LAST:event_btnTambahActionPerformed
 
     private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
         // TODO add your handling code here:
         int selectedRow = tblPenilaian.getSelectedRow();
 
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Pilih data penilaian yang ingin diubah.",
-                    "Peringatan",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-
-        int modelRow = tblPenilaian.convertRowIndexToModel(selectedRow);
-
-        int id = Integer.parseInt(
-                tableModel.getValueAt(modelRow, 7).toString()
+    if (selectedRow == -1) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Pilih data penilaian yang ingin diubah.",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE
         );
+        return;
+    }
 
-        FormPenilaian form = new FormPenilaian(id, this::muatDataPenilaian);
-        form.setLocationRelativeTo(this);
-        form.setVisible(true);
+    int modelRow = tblPenilaian.convertRowIndexToModel(selectedRow);
+
+    int id = Integer.parseInt(
+            tableModel.getValueAt(modelRow, 7).toString()
+    );
+
+    FormDosen form = new FormDosen(id, this::muatDataPenilaian);
+    form.setLocationRelativeTo(this);
+    form.setVisible(true);
     }//GEN-LAST:event_btnUbahActionPerformed
 
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed

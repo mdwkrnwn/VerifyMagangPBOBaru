@@ -97,12 +97,19 @@ public class DosenService {
     }
 
     private void validasi(Dosen dosen) {
+        if (dosen == null) {
+            throw new IllegalArgumentException("Data dosen tidak boleh kosong.");
+        }
+
         if (dosen.getNama() == null || dosen.getNama().isBlank()) {
             throw new IllegalArgumentException("Nama dosen wajib diisi.");
         }
+
         if (dosen.getNip() == null || dosen.getNip().isBlank()) {
             throw new IllegalArgumentException("NIP dosen wajib diisi.");
         }
     }
-    
 }
+     
+    
+

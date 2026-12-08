@@ -22,7 +22,7 @@ import java.math.RoundingMode;
  */
 public class FormPenilaian extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPenilaian.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormMitra.class.getName());
     private final PenilaianService penilaianService = new PenilaianService();
 
     private java.util.List<PenempatanMagang> daftarPenempatan
@@ -273,13 +273,11 @@ public class FormPenilaian extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         jLabel9.setText("NILAI AKHIR (OTOMATIS)");
 
-        txtNilaiMitra.setBackground(new java.awt.Color(255, 255, 255));
         txtNilaiMitra.addActionListener(this::txtNilaiMitraActionPerformed);
 
         jLabel8.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         jLabel8.setText("Nilai Dosen (60%)");
 
-        txtCatatan.setBackground(new java.awt.Color(255, 255, 255));
         txtCatatan.setColumns(20);
         txtCatatan.setRows(5);
         jScrollPane3.setViewportView(txtCatatan);
@@ -287,7 +285,6 @@ public class FormPenilaian extends javax.swing.JFrame {
         jLabel5.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         jLabel5.setText("Mahasiswa / Penempatan");
 
-        txtNilaiDosen.setBackground(new java.awt.Color(255, 255, 255));
         txtNilaiDosen.addActionListener(this::txtNilaiDosenActionPerformed);
 
         jLabel10.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
@@ -558,7 +555,7 @@ public class FormPenilaian extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormPenilaian().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormMitra().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

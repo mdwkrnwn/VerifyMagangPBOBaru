@@ -3,18 +3,89 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.verify.magang.view.admin;
-
+import com.mycompany.verify.magang.model.Mitra;
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+import javax.swing.SwingUtilities;
+import com.mycompany.verify.magang.dao.MitraDAO;
+import javax.swing.JOptionPane;
+import java.sql.SQLException;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 /**
  *
  * @author User
  */
-public class MitraPanel extends javax.swing.JPanel {
-
-    /**
-     * Creates new form MhsPanel
-     */
+    public class MitraPanel extends javax.swing.JPanel {
+        private MitraDAO mitraDAO = new MitraDAO();
+        /**
+         * Creates new form MhsPanel
+         */
     public MitraPanel() {
         initComponents();
+
+        cariDataMitra.setText("");
+
+        cariDataMitra.getDocument().addDocumentListener(
+            new DocumentListener() {
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    cariDataMitraActionPerformed(null);
+                }
+            }
+        );
+
+        tampilkanDataMitra();
+    }
+        
+    
+    private void tampilkanDataMitra() {
+        DefaultTableModel model = new DefaultTableModel();
+
+        model.addColumn("ID");
+        model.addColumn("Nama Mitra");
+        model.addColumn("Bidang Usaha");
+        model.addColumn("Kota");
+        model.addColumn("Kontak Person");
+        model.addColumn("No. HP");
+        model.addColumn("Status");
+
+        try {
+            List<Mitra> data = mitraDAO.findAll();
+
+            for (Mitra m : data) {
+                model.addRow(new Object[]{
+                    m.getId(),
+                    m.getNama(),
+                    m.getBidangUsaha(),
+                    m.getKota(),
+                    m.getKontakPerson(),
+                    m.getNoHp(),
+                    m.isAktif() ? "Aktif" : "Tidak Aktif"
+                });
+            }
+
+            jTable1.setModel(model);
+
+            // Sembunyikan kolom ID
+            jTable1.getColumnModel().getColumn(0).setMinWidth(0);
+            jTable1.getColumnModel().getColumn(0).setMaxWidth(0);
+            jTable1.getColumnModel().getColumn(0).setWidth(0);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal menampilkan data mitra: " + e.getMessage());
+        }
     }
 
     /**
@@ -29,11 +100,10 @@ public class MitraPanel extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        cariDataMitra = new javax.swing.JTextField();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
@@ -49,16 +119,17 @@ public class MitraPanel extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTextField1.setText("Cari data.....");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        cariDataMitra.setText("Cari data.....");
+        cariDataMitra.addActionListener(this::cariDataMitraActionPerformed);
 
-        jButton1.setText("Tambah");
+        btnTambah.setText("Tambah");
+        btnTambah.addActionListener(this::btnTambahActionPerformed);
 
-        jButton2.setText("Ubah");
+        btnUbah.setText("Ubah");
+        btnUbah.addActionListener(this::btnUbahActionPerformed);
 
-        jButton3.setText("Reset Password");
-
-        jButton4.setText("Hapus");
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(this::btnHapusActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -68,7 +139,7 @@ public class MitraPanel extends javax.swing.JPanel {
                 {null, null, null, null, null, null}
             },
             new String [] {
-                "NIM", "Nama", "Jurusan", "Angkatan", "No. HP", "Alamat"
+                "Nama Mitra", "Bidang Usaha", "kota", "Kontak Person", "No. HP", "Status"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -89,15 +160,13 @@ public class MitraPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTextField1)
-                        .addGap(315, 315, 315)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton4))
+                        .addComponent(cariDataMitra)
+                        .addGap(410, 410, 410)
+                        .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnUbah)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnHapus))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 875, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
@@ -106,11 +175,11 @@ public class MitraPanel extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField1)
-                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(cariDataMitra)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnHapus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnUbah)
+                        .addComponent(btnTambah)))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 537, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
@@ -141,21 +210,138 @@ public class MitraPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void cariDataMitraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cariDataMitraActionPerformed
+    DefaultTableModel model = new DefaultTableModel();
+
+    model.addColumn("ID");
+    model.addColumn("Nama Mitra");
+    model.addColumn("Bidang Usaha");
+    model.addColumn("Kota");
+    model.addColumn("Kontak Person");
+    model.addColumn("No. HP");
+    model.addColumn("Status");
+
+        try {
+            String keyword = cariDataMitra.getText().trim();
+
+            List<Mitra> data = mitraDAO.search(keyword);
+
+            for (Mitra m : data) {
+                model.addRow(new Object[]{
+                    m.getId(),
+                    m.getNama(),
+                    m.getBidangUsaha(),
+                    m.getKota(),
+                    m.getKontakPerson(),
+                    m.getNoHp(),
+                    m.isAktif() ? "Aktif" : "Tidak Aktif"
+                });
+            }
+
+            jTable1.setModel(model);
+
+            // Sembunyikan kolom ID
+            jTable1.getColumnModel().getColumn(0).setMinWidth(0);
+            jTable1.getColumnModel().getColumn(0).setMaxWidth(0);
+            jTable1.getColumnModel().getColumn(0).setWidth(0);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal mencari data mitra: " + e.getMessage());
+        }    // TODO add your handling code here:
+    }//GEN-LAST:event_cariDataMitraActionPerformed
+
+    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
+        int baris = jTable1.getSelectedRow();
+
+    if (baris == -1) {
+        JOptionPane.showMessageDialog(this,
+                "Pilih data mitra yang ingin diubah!");
+        return;
+    }
+
+        try {
+            int idMitra = Integer.parseInt(
+                    jTable1.getValueAt(baris, 0).toString()
+            );
+
+            Mitra mitra = mitraDAO.findById(idMitra).orElse(null);
+
+            if (mitra == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Data mitra tidak ditemukan!");
+                return;
+            }
+
+            FormMitra form = new FormMitra(
+                    (java.awt.Frame) SwingUtilities.getWindowAncestor(this),
+                    mitra,
+                    () -> tampilkanDataMitra()
+            );
+
+            form.setVisible(true);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal mengambil data mitra: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnUbahActionPerformed
+
+    private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
+    FormMitra form = new FormMitra(
+            (java.awt.Frame) SwingUtilities.getWindowAncestor(this),
+            null,
+            () -> tampilkanDataMitra()
+    );
+
+    form.setVisible(true);
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_btnTambahActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+    int baris = jTable1.getSelectedRow();
+
+    if (baris == -1) {
+        JOptionPane.showMessageDialog(this,
+                "Pilih data mitra yang ingin dihapus!");
+        return;
+    }
+
+    int konfirmasi = JOptionPane.showConfirmDialog(this,
+            "Apakah kamu yakin ingin menghapus data mitra ini?",
+            "Konfirmasi Hapus",
+            JOptionPane.YES_NO_OPTION);
+
+    if (konfirmasi == JOptionPane.YES_OPTION) {
+        try {
+            int idMitra = Integer.parseInt(
+                    jTable1.getValueAt(baris, 0).toString()
+            );
+
+            mitraDAO.delete(idMitra);
+
+            JOptionPane.showMessageDialog(this,
+                    "Data mitra berhasil dihapus!");
+
+            tampilkanDataMitra();
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal menghapus data: " + e.getMessage());
+        }
+    }   // TODO add your handling code here:
+    }//GEN-LAST:event_btnHapusActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JTextField cariDataMitra;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
