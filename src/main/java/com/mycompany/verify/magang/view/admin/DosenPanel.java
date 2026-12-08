@@ -9,6 +9,9 @@ import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 /**
  *
  * @author User
@@ -20,6 +23,28 @@ public class DosenPanel extends javax.swing.JPanel {
      */
     public DosenPanel() {
         initComponents();
+
+        cariDataDosen.setText("");
+
+        cariDataDosen.getDocument().addDocumentListener(
+            new DocumentListener() {
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    cariDataDosenActionPerformed(null);
+                }
+
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    cariDataDosenActionPerformed(null);
+                }
+
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    cariDataDosenActionPerformed(null);
+                }
+            }
+        );
+
         tampilkanDataDosen();
     }
     private void tampilkanDataDosen() {
