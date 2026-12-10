@@ -9,6 +9,7 @@ import com.mycompany.verify.magang.view.admin.PenilaianPanel;
 import com.mycompany.verify.magang.app.SessionManager;
 import com.mycompany.verify.magang.dao.PenempatanDAO;
 import com.mycompany.verify.magang.model.PenempatanMagang;
+import com.mycompany.verify.magang.view.mahasiswa.LowonganMahasiswaPanel;
 import java.sql.SQLException;
 import java.util.Optional;
 import javax.swing.JOptionPane;
@@ -377,7 +378,7 @@ public class MainFrameMhs extends javax.swing.JFrame {
         // TODO add your handling code here:
         aturTombolAktif(btnDaftrLowongan);
 
-//        tampilkanHalaman(new MhsPanel());
+        tampilkanHalaman(new com.mycompany.verify.magang.view.mahasiswa.LowonganMahasiswaPanel());
 
     }//GEN-LAST:event_btnDaftrLowonganActionPerformed
 

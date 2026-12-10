@@ -2,6 +2,7 @@ package com.mycompany.verify.magang.dao;
 
 import com.mycompany.verify.magang.config.DatabaseConfig;
 import com.mycompany.verify.magang.model.PeriodeMagang;
+import com.mycompany.verify.magang.repository.PeriodeMagangRepository;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -16,7 +17,7 @@ import java.util.Optional;
 /**
  * DAO untuk tabel {@code periode_magang}.
  */
-public class PeriodeMagangDAO {
+public class PeriodeMagangDAO implements PeriodeMagangRepository {
 
     private static final String COLUMNS
             = "id, nama, tahun_akademik, semester, tanggal_mulai, tanggal_selesai, aktif";

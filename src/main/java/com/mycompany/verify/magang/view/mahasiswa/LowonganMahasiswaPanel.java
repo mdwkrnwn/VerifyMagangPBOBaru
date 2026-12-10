@@ -1,11 +1,15 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.verify.magang.view.mahasiswa;
 
 import com.mycompany.verify.magang.model.LowonganMagang;
 import com.mycompany.verify.magang.service.LowonganService;
+import com.mycompany.verify.magang.model.PeriodeMagang;
+import com.mycompany.verify.magang.service.PeriodeMagangService;
+
+import java.util.ArrayList;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -14,13 +18,17 @@ import com.mycompany.verify.magang.app.SessionManager;
 
 /**
  *
- * @author User
+ * @author Valencza
  */
-public class LowonganMahasiswaPanel extends javax.swing.JFrame {
+public class LowonganMahasiswaPanel extends javax.swing.JPanel {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LowonganMahasiswaPanel.class.getName());
 
     private final LowonganService lowonganService = new LowonganService();
+    private final PeriodeMagangService periodeService = new PeriodeMagangService();
+
+    private List<PeriodeMagang> daftarPeriode = new ArrayList<>();
+    private boolean sedangMemuatFilter = false;
 
     /**
      * Creates new form LowonganMahasiswaPanel
@@ -28,7 +36,8 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
     public LowonganMahasiswaPanel() {
         initComponents();
         aturTabel();
-        muatDataLowongan("");
+        muatFilterPeriode();
+        terapkanFilter();
     }
 
     private void aturTabel() {
@@ -53,40 +62,111 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
     }
 
     private void muatDataLowongan(String keyword) {
+        txtCari.setText(keyword == null ? "" : keyword);
+        terapkanFilter();
+    }
+
+    private void muatFilterPeriode() {
+        sedangMemuatFilter = true;
+
         try {
-            List<LowonganMagang> daftar;
+            daftarPeriode = periodeService.daftarSemua();
 
-            if (keyword == null || keyword.trim().isEmpty()) {
-                daftar = lowonganService.daftarSemuaLowongan();
-            } else {
-                daftar = lowonganService.cariLowongan(keyword.trim());
+            cmbPeriode.removeAllItems();
+            cmbPeriode.addItem("Semua Periode");
+
+            for (PeriodeMagang periode : daftarPeriode) {
+                cmbPeriode.addItem(periode.getNama());
             }
 
-            DefaultTableModel model = (DefaultTableModel) tblLowongan.getModel();
-            model.setRowCount(0);
-
-            int no = 1;
-
-            for (LowonganMagang lowongan : daftar) {
-                model.addRow(new Object[]{
-                    lowongan.getId(),
-                    no++,
-                    lowongan.getJudul(),
-                    lowongan.getNamaMitra(),
-                    lowongan.getLokasi(),
-                    lowongan.getKuota(),
-                    lowongan.getTanggalTutup(),
-                    lowongan.getStatus()
-                });
-            }
+            cmbFilter.removeAllItems();
+            cmbFilter.addItem("Semua Status");
+            cmbFilter.addItem("BUKA");
+            cmbFilter.addItem("TUTUP");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Gagal memuat data lowongan: " + e.getMessage(),
+                    "Gagal memuat filter periode: " + e.getMessage(),
                     "Kesalahan",
                     JOptionPane.ERROR_MESSAGE
             );
+        } finally {
+            sedangMemuatFilter = false;
+        }
+    }
+
+    private void terapkanFilter() {
+        if (sedangMemuatFilter) {
+            return;
+        }
+
+        try {
+            String keyword = txtCari.getText().trim();
+
+            List<LowonganMagang> daftar
+                    = lowonganService.cariLowongan(keyword);
+
+            int indexPeriode = cmbPeriode.getSelectedIndex();
+            String status = (String) cmbFilter.getSelectedItem();
+
+            List<LowonganMagang> hasil = new ArrayList<>();
+
+            for (LowonganMagang lowongan : daftar) {
+
+                // Filter periode
+                if (indexPeriode > 0) {
+                    int periodeId = daftarPeriode
+                            .get(indexPeriode - 1)
+                            .getId();
+
+                    if (lowongan.getPeriodeId() == null
+                            || lowongan.getPeriodeId() != periodeId) {
+                        continue;
+                    }
+                }
+
+                // Filter status
+                if (status != null
+                        && !status.equals("Semua Status")
+                        && !status.equalsIgnoreCase(lowongan.getStatus())) {
+                    continue;
+                }
+
+                hasil.add(lowongan);
+            }
+
+            tampilkanDataLowongan(hasil);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal menerapkan filter: " + e.getMessage(),
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private void tampilkanDataLowongan(List<LowonganMagang> daftar) {
+        DefaultTableModel model
+                = (DefaultTableModel) tblLowongan.getModel();
+
+        model.setRowCount(0);
+
+        int no = 1;
+
+        for (LowonganMagang lowongan : daftar) {
+            model.addRow(new Object[]{
+                lowongan.getId(),
+                no++,
+                lowongan.getJudul(),
+                lowongan.getNamaMitra(),
+                lowongan.getLokasi(),
+                lowongan.getKuota(),
+                lowongan.getTanggalTutup(),
+                lowongan.getStatus()
+            });
         }
     }
 
@@ -99,8 +179,6 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblJudul = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         txtCari = new javax.swing.JTextField();
         btnCari = new javax.swing.JButton();
@@ -110,13 +188,8 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
         cmbFilter = new javax.swing.JComboBox<>();
         btnRefresh = new javax.swing.JButton();
         btnDetail = new javax.swing.JButton();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblJudul.setText("Lowongan Magang");
-
-        jLabel2.setText("Daftar Lowongan Magang yang Tersedia");
+        lblJudul = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         jLabel3.setText("Cari Lowongan");
 
@@ -137,8 +210,10 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblLowongan);
 
         cmbPeriode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbPeriode.addActionListener(this::cmbPeriodeActionPerformed);
 
         cmbFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbFilter.addActionListener(this::cmbFilterActionPerformed);
 
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
@@ -146,8 +221,13 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
         btnDetail.setText("Detail");
         btnDetail.addActionListener(this::btnDetailActionPerformed);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblJudul.setText("Lowongan Magang");
+
+        jLabel2.setText("Daftar Lowongan Magang yang Tersedia");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -205,13 +285,23 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
-        muatDataLowongan(txtCari.getText());
+        terapkanFilter();
     }//GEN-LAST:event_btnCariActionPerformed
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        sedangMemuatFilter = true;
+
+        txtCari.setText("");
+        cmbPeriode.setSelectedIndex(0);
+        cmbFilter.setSelectedIndex(0);
+
+        sedangMemuatFilter = false;
+
+        terapkanFilter();
+    }//GEN-LAST:event_btnRefreshActionPerformed
 
     private void btnDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetailActionPerformed
         int selectedRow = tblLowongan.getSelectedRow();
@@ -267,35 +357,14 @@ public class LowonganMahasiswaPanel extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnDetailActionPerformed
 
-    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-        txtCari.setText("");
-        muatDataLowongan("");
-    }//GEN-LAST:event_btnRefreshActionPerformed
+    private void cmbPeriodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeriodeActionPerformed
+        terapkanFilter();
+    }//GEN-LAST:event_cmbPeriodeActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void cmbFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterActionPerformed
+        terapkanFilter();
+    }//GEN-LAST:event_cmbFilterActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LowonganMahasiswaPanel().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCari;

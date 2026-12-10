@@ -80,6 +80,7 @@ public class LowonganPanel extends javax.swing.JPanel {
         tblLowongan = new javax.swing.JTable();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
+        btnDetail = new javax.swing.JButton();
 
         txtCari.setText("Cari Data....");
         txtCari.addActionListener(this::txtCariActionPerformed);
@@ -113,6 +114,9 @@ public class LowonganPanel extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(99, 115, 158));
         jLabel5.setText("Kelola Lowongan Magang yang Ditawarkan Mitra");
 
+        btnDetail.setText("Detail");
+        btnDetail.addActionListener(this::btnDetailActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -129,15 +133,18 @@ public class LowonganPanel extends javax.swing.JPanel {
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 246, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 425, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btnTambah)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnUbah)
                                 .addGap(18, 18, 18)
-                                .addComponent(btnHapus))))
+                                .addComponent(btnHapus)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnDetail)
+                                .addGap(12, 12, 12))))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jScrollPane1)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 924, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -152,7 +159,8 @@ public class LowonganPanel extends javax.swing.JPanel {
                     .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTambah)
                     .addComponent(btnUbah)
-                    .addComponent(btnHapus))
+                    .addComponent(btnHapus)
+                    .addComponent(btnDetail))
                 .addGap(27, 27, 27)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(159, Short.MAX_VALUE))
@@ -263,8 +271,68 @@ public class LowonganPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnHapusActionPerformed
 
+    private void btnDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetailActionPerformed
+        int selectedRow = tblLowongan.getSelectedRow();
+
+        // Periksa apakah baris sudah dipilih
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pilih lowongan yang ingin dilihat detailnya terlebih dahulu.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            // Konversi indeks baris jika tabel menggunakan sorting
+            int modelRow = tblLowongan.convertRowIndexToModel(selectedRow);
+
+            // Ambil ID dari kolom pertama
+            int id = Integer.parseInt(
+                    tblLowongan.getModel().getValueAt(modelRow, 0).toString()
+            );
+
+            // Ambil detail lowongan berdasarkan ID
+            LowonganMagang lowongan = lowonganService.detailLowongan(id)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                    "Data lowongan tidak ditemukan."
+            ));
+
+            // Tampilkan detail lowongan
+            String detail = "DETAIL LOWONGAN MAGANG\n\n"
+                    + "Judul             : " + lowongan.getJudul() + "\n"
+                    + "Mitra             : " + lowongan.getNamaMitra() + "\n"
+                    + "Lokasi            : " + lowongan.getLokasi() + "\n"
+                    + "Kuota             : " + lowongan.getKuota() + "\n"
+                    + "Status            : " + lowongan.getStatus() + "\n"
+                    + "Tunjangan         : " + lowongan.getTunjangan() + "\n"
+                    + "Tanggal Buka      : " + lowongan.getTanggalBuka() + "\n"
+                    + "Tanggal Tutup     : " + lowongan.getTanggalTutup() + "\n\n"
+                    + "Deskripsi:\n" + lowongan.getDeskripsi() + "\n\n"
+                    + "Persyaratan:\n" + lowongan.getPersyaratan();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    detail,
+                    "Detail Lowongan Magang",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (SQLException | IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnDetailActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDetail;
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnTambah;
     private javax.swing.JButton btnUbah;
